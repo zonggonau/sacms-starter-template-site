@@ -35,11 +35,13 @@ kosong.
 
 Butuh **Node.js 20.19+** (atau 22.12+, 24).
 
-Kodenya tersedia sebagai Website Template **SaCMS Next.js Starter** di katalog
-SaCMS (terapkan ke workspace dari dashboard), atau sebagai salinan folder ini.
+Kodenya ada di GitHub (`main`), dan tersedia juga sebagai Website Template
+**SaCMS Next.js Starter** di katalog SaCMS (terapkan ke workspace dari
+dashboard).
 
 ```bash
-cd sacms-nextjs-starter
+git clone https://github.com/zonggonau/sacms-starter-template-site.git
+cd sacms-starter-template-site
 cp .env.example .env.local   # lalu isi koneksi (lihat di bawah)
 npm install
 npm run dev                  # http://localhost:3000
