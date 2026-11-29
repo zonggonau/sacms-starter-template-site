@@ -1,0 +1,6521 @@
+{
+  "$comment": "Muatan skema template: model default SaCMS (Single Type site-settings dan homepage, Content Type pages) ditambah semua Global Component katalog SaCMS (118 Component) dan Content Type koleksi starter: artikel, produk, agenda, layanan, dokumen, direktori, serta penampung formulir pesan-kontak dan pelanggan-newsletter. page-sections mengizinkan semua blok yang dirender components/sacms/sections.tsx. Urutan components = urutan pembuatan (dependensi lebih dulu). Tidak ada isi konten di sini.",
+  "version": 14,
+  "components": [
+    {
+      "slug": "brand-identity",
+      "name": "Identitas Situs",
+      "category": null,
+      "description": "Nama merek, tagline, logo terang dan gelap, favicon, serta lebar logo dalam piksel.",
+      "fields": [
+        {
+          "name": "Nama situs",
+          "slug": "site_name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Tagline",
+          "slug": "tagline",
+          "type": "text"
+        },
+        {
+          "name": "Logo untuk latar terang",
+          "slug": "logo_light",
+          "type": "media"
+        },
+        {
+          "name": "Logo untuk latar gelap",
+          "slug": "logo_dark",
+          "type": "media"
+        },
+        {
+          "name": "Favicon",
+          "slug": "favicon",
+          "type": "media"
+        },
+        {
+          "name": "Lebar logo dalam piksel",
+          "slug": "logo_width",
+          "type": "number"
+        },
+        {
+          "name": "Alamat beranda",
+          "slug": "home_href",
+          "type": "text"
+        },
+        {
+          "name": "Nama Brand",
+          "slug": "brand_name",
+          "type": "text"
+        },
+        {
+          "name": "Teks Alternatif Logo",
+          "slug": "logo_alt",
+          "type": "text"
+        },
+        {
+          "name": "Lebar Logo Seluler (px)",
+          "slug": "mobile_logo_width",
+          "type": "number"
+        },
+        {
+          "name": "Ikon Apple Touch",
+          "slug": "apple_touch_icon",
+          "type": "media"
+        },
+        {
+          "name": "Tampilkan nama di samping logo",
+          "slug": "show_brand_name",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "slug": "theme-palette",
+      "name": "Palet Tema",
+      "category": null,
+      "description": "Token warna dasar untuk mode terang atau gelap. Buat satu entri per mode pada schema situs.",
+      "fields": [
+        {
+          "name": "Latar",
+          "slug": "background",
+          "type": "color"
+        },
+        {
+          "name": "Teks",
+          "slug": "foreground",
+          "type": "color"
+        },
+        {
+          "name": "Utama",
+          "slug": "primary",
+          "type": "color"
+        },
+        {
+          "name": "Teks pada warna utama",
+          "slug": "primary_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Latar lembut",
+          "slug": "muted",
+          "type": "color"
+        },
+        {
+          "name": "Teks sekunder",
+          "slug": "muted_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Garis batas",
+          "slug": "border",
+          "type": "color"
+        },
+        {
+          "name": "Permukaan Kartu",
+          "slug": "card",
+          "type": "color"
+        },
+        {
+          "name": "Teks pada Kartu",
+          "slug": "card_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Warna Aksen",
+          "slug": "accent",
+          "type": "color"
+        },
+        {
+          "name": "Teks di atas Aksen",
+          "slug": "accent_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Indikator Fokus",
+          "slug": "ring",
+          "type": "color"
+        },
+        {
+          "name": "Sekunder",
+          "slug": "secondary",
+          "type": "color"
+        },
+        {
+          "name": "Teks di atas warna sekunder",
+          "slug": "secondary_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Permukaan dropdown",
+          "slug": "popover",
+          "type": "color"
+        },
+        {
+          "name": "Teks dropdown",
+          "slug": "popover_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Batas input",
+          "slug": "input",
+          "type": "color"
+        },
+        {
+          "name": "Warna kesalahan",
+          "slug": "destructive",
+          "type": "color"
+        },
+        {
+          "name": "Teks pada warna kesalahan",
+          "slug": "destructive_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Latar Berhasil",
+          "slug": "success",
+          "type": "color"
+        },
+        {
+          "name": "Teks Berhasil",
+          "slug": "success_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Latar Peringatan",
+          "slug": "warning",
+          "type": "color"
+        },
+        {
+          "name": "Teks Peringatan",
+          "slug": "warning_foreground",
+          "type": "color"
+        },
+        {
+          "name": "Latar Informasi",
+          "slug": "info",
+          "type": "color"
+        },
+        {
+          "name": "Teks Informasi",
+          "slug": "info_foreground",
+          "type": "color"
+        }
+      ]
+    },
+    {
+      "slug": "starter-typography",
+      "name": "Tipografi",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Skala judul",
+          "slug": "heading_scale",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ketebalan judul",
+          "slug": "heading_weight",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "500",
+                "value": "500"
+              },
+              {
+                "label": "600",
+                "value": "600"
+              },
+              {
+                "label": "700",
+                "value": "700"
+              },
+              {
+                "label": "800",
+                "value": "800"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tinggi baris isi (rasio)",
+          "slug": "body_line_height",
+          "type": "number"
+        },
+        {
+          "name": "Ukuran teks kecil (px)",
+          "slug": "small_font_size",
+          "type": "number"
+        },
+        {
+          "name": "Bobot teks isi",
+          "slug": "body_weight",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "300",
+                "value": "300"
+              },
+              {
+                "label": "400",
+                "value": "400"
+              },
+              {
+                "label": "500",
+                "value": "500"
+              },
+              {
+                "label": "600",
+                "value": "600"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tinggi baris judul (rasio)",
+          "slug": "heading_line_height",
+          "type": "number"
+        },
+        {
+          "name": "Jarak huruf judul (em)",
+          "slug": "heading_letter_spacing",
+          "type": "number"
+        },
+        {
+          "name": "Skala judul mobile",
+          "slug": "mobile_heading_scale",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "sm",
+                "value": "sm"
+              },
+              {
+                "label": "md",
+                "value": "md"
+              },
+              {
+                "label": "lg",
+                "value": "lg"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "starter-layout",
+      "name": "Tata letak",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Padding horizontal desktop (px)",
+          "slug": "desktop_gutter",
+          "type": "number"
+        },
+        {
+          "name": "Padding horizontal seluler (px)",
+          "slug": "mobile_gutter",
+          "type": "number"
+        },
+        {
+          "name": "Jarak antarblok (px)",
+          "slug": "block_gap",
+          "type": "number"
+        },
+        {
+          "name": "Jarak vertikal section (px)",
+          "slug": "section_spacing",
+          "type": "number"
+        },
+        {
+          "name": "Lebar maksimum kolom baca (ch)",
+          "slug": "reading_max_width",
+          "type": "number"
+        },
+        {
+          "name": "Jarak antar kolom (px)",
+          "slug": "grid_column_gap",
+          "type": "number"
+        },
+        {
+          "name": "Jarak antar baris (px)",
+          "slug": "grid_row_gap",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "slug": "starter-card-style",
+      "name": "Gaya kartu",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Tampilan",
+          "slug": "variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Solid",
+                "value": "solid"
+              },
+              {
+                "label": "Garis tepi",
+                "value": "outline"
+              },
+              {
+                "label": "Berbayang",
+                "value": "elevated"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Radius sudut (px)",
+          "slug": "radius",
+          "type": "number"
+        },
+        {
+          "name": "Padding (px)",
+          "slug": "padding",
+          "type": "number"
+        },
+        {
+          "name": "Ketebalan garis (px)",
+          "slug": "border_width",
+          "type": "number"
+        },
+        {
+          "name": "Bayangan",
+          "slug": "shadow",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Tanpa",
+                "value": "none"
+              },
+              {
+                "label": "Ringan",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Rasio gambar",
+          "slug": "image_ratio",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "auto",
+                "value": "auto"
+              },
+              {
+                "label": "Persegi",
+                "value": "square"
+              },
+              {
+                "label": "Lanskap",
+                "value": "landscape"
+              },
+              {
+                "label": "Lebar",
+                "value": "wide"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ukuran judul",
+          "slug": "title_size",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ukuran deskripsi",
+          "slug": "description_size",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "starter-button-style",
+      "name": "Gaya tombol",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Radius sudut (px)",
+          "slug": "radius",
+          "type": "number"
+        },
+        {
+          "name": "Ukuran tombol",
+          "slug": "size",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ketebalan teks",
+          "slug": "font_weight",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "400",
+                "value": "400"
+              },
+              {
+                "label": "500",
+                "value": "500"
+              },
+              {
+                "label": "600",
+                "value": "600"
+              },
+              {
+                "label": "700",
+                "value": "700"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tampilan",
+          "slug": "variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "outline",
+                "value": "outline"
+              },
+              {
+                "label": "ghost",
+                "value": "ghost"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tinggi minimum (px)",
+          "slug": "min_height",
+          "type": "number"
+        },
+        {
+          "name": "Padding horizontal (px)",
+          "slug": "padding_inline",
+          "type": "number"
+        },
+        {
+          "name": "Ketebalan garis (px)",
+          "slug": "border_width",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "slug": "starter-input-style",
+      "name": "Gaya input",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Radius sudut (px)",
+          "slug": "radius",
+          "type": "number"
+        },
+        {
+          "name": "Ukuran input",
+          "slug": "size",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ketebalan garis (px)",
+          "slug": "border_width",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "slug": "starter-media-style",
+      "name": "Gaya gambar",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Radius sudut (px)",
+          "slug": "radius",
+          "type": "number"
+        },
+        {
+          "name": "Penyesuaian gambar",
+          "slug": "fit",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Isi area",
+                "value": "cover"
+              },
+              {
+                "label": "Tampilkan utuh",
+                "value": "contain"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "starter-motion",
+      "name": "Animasi",
+      "category": null,
+      "description": "Nilai opsional untuk frontend. Field kosong mewarisi tampilan template.",
+      "fields": [
+        {
+          "name": "Animasi",
+          "slug": "preset",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Tanpa",
+                "value": "none"
+              },
+              {
+                "label": "Ringan",
+                "value": "subtle"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "starter-border-style",
+      "name": "Garis dan fokus",
+      "category": null,
+      "description": "",
+      "fields": [
+        {
+          "name": "Ketebalan garis (px)",
+          "slug": "width",
+          "type": "number"
+        },
+        {
+          "name": "Gaya garis",
+          "slug": "style",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "dashed",
+                "value": "dashed"
+              },
+              {
+                "label": "dotted",
+                "value": "dotted"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ketebalan indikator fokus (px)",
+          "slug": "focus_ring_width",
+          "type": "number"
+        },
+        {
+          "name": "Jarak indikator fokus (px)",
+          "slug": "focus_ring_offset",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "slug": "theme-settings",
+      "name": "Pengaturan Tema",
+      "category": null,
+      "description": "Palet terang dan gelap, mode awal, font tema, dan radius komponen.",
+      "fields": [
+        {
+          "name": "Palet terang",
+          "slug": "light_palette",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "theme-palette"
+          }
+        },
+        {
+          "name": "Palet gelap",
+          "slug": "dark_palette",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "theme-palette"
+          }
+        },
+        {
+          "name": "Mode awal",
+          "slug": "default_mode",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Sistem",
+                "value": "system"
+              },
+              {
+                "label": "Terang",
+                "value": "light"
+              },
+              {
+                "label": "Gelap",
+                "value": "dark"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Nama font",
+          "slug": "font_family",
+          "type": "text"
+        },
+        {
+          "name": "Radius dalam piksel",
+          "slug": "radius",
+          "type": "number"
+        },
+        {
+          "name": "Nama Font Judul",
+          "slug": "heading_font_family",
+          "type": "text"
+        },
+        {
+          "name": "Ukuran Font Dasar (px)",
+          "slug": "base_font_size",
+          "type": "number"
+        },
+        {
+          "name": "Lebar Maksimum Konten (px)",
+          "slug": "content_max_width",
+          "type": "number"
+        },
+        {
+          "name": "Tipografi",
+          "slug": "typography",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-typography"
+          }
+        },
+        {
+          "name": "Tata letak",
+          "slug": "layout",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-layout"
+          }
+        },
+        {
+          "name": "Gaya kartu",
+          "slug": "card_style",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-card-style"
+          }
+        },
+        {
+          "name": "Gaya tombol",
+          "slug": "button_style",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-button-style"
+          }
+        },
+        {
+          "name": "Gaya input",
+          "slug": "input_style",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-input-style"
+          }
+        },
+        {
+          "name": "Gaya gambar",
+          "slug": "media_style",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-media-style"
+          }
+        },
+        {
+          "name": "Animasi",
+          "slug": "motion",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-motion"
+          }
+        },
+        {
+          "name": "Garis dan fokus",
+          "slug": "border_style",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "starter-border-style"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "link-item",
+      "name": "Tautan",
+      "category": null,
+      "description": "Tautan berlabel untuk halaman internal (/path), anchor (#bagian), kontak, atau URL eksternal.",
+      "fields": [
+        {
+          "name": "Label",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Tujuan tautan",
+          "slug": "href",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Buka di tab baru",
+          "slug": "new_tab",
+          "type": "boolean"
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        }
+      ]
+    },
+    {
+      "slug": "menu-item",
+      "name": "Item Menu",
+      "category": null,
+      "description": "Menu satu tingkat anak untuk navigasi utama, dropdown, atau sidebar.",
+      "fields": [
+        {
+          "name": "Label menu",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Tujuan tautan",
+          "slug": "href",
+          "type": "text"
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "Buka di tab baru",
+          "slug": "new_tab",
+          "type": "boolean"
+        },
+        {
+          "name": "Submenu",
+          "slug": "children",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "announcement-bar",
+      "name": "Bilah Pengumuman",
+      "category": null,
+      "description": "Pesan di atas header, dengan tautan dan periode tayang opsional.",
+      "fields": [
+        {
+          "name": "Pesan",
+          "slug": "message",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Tautan pengumuman",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Mulai tayang",
+          "slug": "starts_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Akhir tayang",
+          "slug": "ends_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Dapat ditutup",
+          "slug": "dismissible",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "slug": "footer-column",
+      "name": "Kolom Footer",
+      "category": null,
+      "description": "Judul dan daftar tautan untuk satu kolom navigasi footer.",
+      "fields": [
+        {
+          "name": "Judul kolom",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Daftar tautan",
+          "slug": "links",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact-info",
+      "name": "Informasi Kontak",
+      "category": null,
+      "description": "Kontak yang ditampilkan untuk kantor, bisnis, atau komunitas.",
+      "fields": [
+        {
+          "name": "Nama kantor atau unit",
+          "slug": "name",
+          "type": "text"
+        },
+        {
+          "name": "Email",
+          "slug": "email",
+          "type": "email"
+        },
+        {
+          "name": "Telepon",
+          "slug": "phone",
+          "type": "phone"
+        },
+        {
+          "name": "WhatsApp",
+          "slug": "whatsapp",
+          "type": "phone"
+        },
+        {
+          "name": "Alamat lengkap",
+          "slug": "address",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "slug": "social-link",
+      "name": "Tautan Media Sosial",
+      "category": null,
+      "description": "Profil atau kanal sosial yang dapat digunakan di header, footer, dan halaman kontak.",
+      "fields": [
+        {
+          "name": "Nama platform",
+          "slug": "platform",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "URL profil",
+          "slug": "profile_url",
+          "type": "url",
+          "required": true
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "Label aksesibilitas",
+          "slug": "label",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "newsletter-section",
+      "name": "Bagian Newsletter",
+      "category": null,
+      "description": "Teks, label, kebijakan privasi, dan umpan balik untuk formulir newsletter yang terhubung ke backend workspace.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Label email",
+          "slug": "email_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label tombol",
+          "slug": "button_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pesan setelah terdaftar",
+          "slug": "success_message",
+          "type": "text"
+        },
+        {
+          "name": "Tautan kebijakan privasi",
+          "slug": "privacy_link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "search-box",
+      "name": "Kotak Pencarian",
+      "category": null,
+      "description": "Label, placeholder, tujuan formulir, dan nama parameter pencarian untuk frontend.",
+      "fields": [
+        {
+          "name": "Label pencarian",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Placeholder",
+          "slug": "placeholder",
+          "type": "text"
+        },
+        {
+          "name": "Rute hasil pencarian",
+          "slug": "action_path",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Nama parameter kata kunci",
+          "slug": "query_param",
+          "type": "text"
+        },
+        {
+          "name": "Label Tombol Cari",
+          "slug": "submit_label",
+          "type": "text"
+        },
+        {
+          "name": "Judul Halaman Hasil",
+          "slug": "results_heading",
+          "type": "text"
+        },
+        {
+          "name": "Pesan Saat Hasil Kosong",
+          "slug": "empty_message",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "slug": "seo-settings",
+      "name": "Pengaturan SEO",
+      "category": null,
+      "description": "Metadata pencarian dan berbagi, URL kanonis, serta opsi mengeluarkan halaman dari indeks.",
+      "fields": [
+        {
+          "name": "Metadata SEO",
+          "slug": "metadata",
+          "type": "seo"
+        },
+        {
+          "name": "URL kanonis",
+          "slug": "canonical_url",
+          "type": "url"
+        },
+        {
+          "name": "Judul Pratinjau Media Sosial",
+          "slug": "social_title",
+          "type": "text"
+        },
+        {
+          "name": "Deskripsi Pratinjau Media Sosial",
+          "slug": "social_description",
+          "type": "textarea"
+        },
+        {
+          "name": "Teks Alternatif Gambar Media Sosial",
+          "slug": "social_image_alt",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site-accessibility",
+      "name": "Aksesibilitas Situs",
+      "category": null,
+      "description": "Label untuk navigasi keyboard, pergantian tema, dan tautan yang membuka tab baru.",
+      "fields": [
+        {
+          "name": "Label Lewati ke Konten Utama",
+          "slug": "skip_to_content_label",
+          "type": "text"
+        },
+        {
+          "name": "Label Navigasi Utama",
+          "slug": "primary_navigation_label",
+          "type": "text"
+        },
+        {
+          "name": "Label Navigasi Footer",
+          "slug": "footer_navigation_label",
+          "type": "text"
+        },
+        {
+          "name": "Label Ganti Tema",
+          "slug": "theme_switcher_label",
+          "type": "text"
+        },
+        {
+          "name": "Keterangan Tautan Membuka Tab Baru",
+          "slug": "new_tab_hint",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "cookie-notice-copy",
+      "name": "Teks Pemberitahuan Cookie",
+      "category": null,
+      "description": "Konten banner dan label kontrol yang dipakai integrasi persetujuan cookie frontend.",
+      "fields": [
+        {
+          "name": "Judul pemberitahuan",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Isi pemberitahuan",
+          "slug": "body",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "name": "Label terima semua",
+          "slug": "accept_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label tolak opsional",
+          "slug": "reject_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label pengaturan",
+          "slug": "preferences_label",
+          "type": "text"
+        },
+        {
+          "name": "Tautan kebijakan",
+          "slug": "policy_link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "image-item",
+      "name": "Gambar dan Keterangan",
+      "category": null,
+      "description": "Gambar dengan teks alternatif, caption, dan kredit sumber.",
+      "fields": [
+        {
+          "name": "Gambar",
+          "slug": "image",
+          "type": "media",
+          "required": true
+        },
+        {
+          "name": "Teks alternatif",
+          "slug": "alt",
+          "type": "text"
+        },
+        {
+          "name": "Keterangan",
+          "slug": "caption",
+          "type": "textarea"
+        },
+        {
+          "name": "Kredit",
+          "slug": "credit",
+          "type": "text"
+        },
+        {
+          "name": "Gambar Hanya Dekoratif",
+          "slug": "is_decorative",
+          "type": "boolean"
+        },
+        {
+          "name": "Posisi fokus gambar",
+          "slug": "object_position",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "center",
+                "value": "center"
+              },
+              {
+                "label": "top",
+                "value": "top"
+              },
+              {
+                "label": "bottom",
+                "value": "bottom"
+              },
+              {
+                "label": "left",
+                "value": "left"
+              },
+              {
+                "label": "right",
+                "value": "right"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page-intro",
+      "name": "Pembuka Halaman",
+      "category": null,
+      "description": "Judul dan pengantar halaman internal, dengan gambar sampul opsional.",
+      "fields": [
+        {
+          "name": "Judul halaman",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pengantar",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar sampul",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "section-settings",
+      "name": "Pengaturan section",
+      "category": null,
+      "description": "Section tampil kecuali enabled bernilai false. Field kosong mengikuti tema.",
+      "fields": [
+        {
+          "name": "Tampilkan section",
+          "slug": "enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "ID tautan bagian",
+          "slug": "anchor_id",
+          "type": "text"
+        },
+        {
+          "name": "Latar",
+          "slug": "surface",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Standar",
+                "value": "default"
+              },
+              {
+                "label": "Lembut",
+                "value": "muted"
+              },
+              {
+                "label": "Kartu",
+                "value": "card"
+              },
+              {
+                "label": "Aksen",
+                "value": "accent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Lebar",
+          "slug": "width",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Standar",
+                "value": "content"
+              },
+              {
+                "label": "Sempit",
+                "value": "narrow"
+              },
+              {
+                "label": "Lebar",
+                "value": "wide"
+              },
+              {
+                "label": "Penuh",
+                "value": "full"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Jarak atas",
+          "slug": "spacing_top",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Tanpa",
+                "value": "none"
+              },
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Jarak bawah",
+          "slug": "spacing_bottom",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Tanpa",
+                "value": "none"
+              },
+              {
+                "label": "Kecil",
+                "value": "sm"
+              },
+              {
+                "label": "Sedang",
+                "value": "md"
+              },
+              {
+                "label": "Besar",
+                "value": "lg"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hero-section",
+      "name": "Hero Halaman",
+      "category": null,
+      "description": "Bagian pembuka dengan judul, pengantar, media, posisi teks, dan dua tombol tindakan.",
+      "fields": [
+        {
+          "name": "Label pendek",
+          "slug": "eyebrow",
+          "type": "text"
+        },
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar utama",
+          "slug": "visual",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Tombol utama",
+          "slug": "primary_action",
+          "type": "button"
+        },
+        {
+          "name": "Tombol kedua",
+          "slug": "secondary_action",
+          "type": "button"
+        },
+        {
+          "name": "Posisi teks",
+          "slug": "alignment",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kiri",
+                "value": "left"
+              },
+              {
+                "label": "Tengah",
+                "value": "center"
+              },
+              {
+                "label": "Kanan",
+                "value": "right"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Tampilan hero",
+          "slug": "variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Teks dan gambar",
+                "value": "split"
+              },
+              {
+                "label": "Gambar latar",
+                "value": "background"
+              },
+              {
+                "label": "Teks saja",
+                "value": "text"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "richtext-section",
+      "name": "Bagian Teks Kaya",
+      "category": null,
+      "description": "Isi editorial fleksibel untuk halaman profil, kebijakan, dan artikel.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Isi",
+          "slug": "body",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "text-media-section",
+      "name": "Bagian Teks dan Media",
+      "category": null,
+      "description": "Teks panjang dengan foto di kiri atau kanan dan tombol opsional.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Isi",
+          "slug": "body",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "name": "Gambar",
+          "slug": "visual",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Posisi gambar",
+          "slug": "media_position",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kiri",
+                "value": "left"
+              },
+              {
+                "label": "Kanan",
+                "value": "right"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tombol",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "section-heading",
+      "name": "Judul Bagian",
+      "category": null,
+      "description": "Judul, label pendek, dan pengantar untuk sebuah bagian halaman.",
+      "fields": [
+        {
+          "name": "Label pendek",
+          "slug": "eyebrow",
+          "type": "text"
+        },
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pengantar",
+          "slug": "description",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "slug": "feature-item",
+      "name": "Item Fitur",
+      "category": null,
+      "description": "Judul, uraian, ikon, dan tautan untuk fitur produk atau keunggulan.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Uraian",
+          "slug": "description",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "Tautan",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "feature-grid",
+      "name": "Kisi Fitur",
+      "category": null,
+      "description": "Kumpulan fitur atau manfaat untuk landing page dan halaman produk.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar fitur",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "feature-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tampilan kartu",
+          "slug": "card_variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "outline",
+                "value": "outline"
+              },
+              {
+                "label": "elevated",
+                "value": "elevated"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "stat-item",
+      "name": "Item Statistik",
+      "category": null,
+      "description": "Satu metrik, dengan nilai berbentuk teks agar bisa menampilkan format seperti 99,9% atau 1,2 juta.",
+      "fields": [
+        {
+          "name": "Nilai tampil",
+          "slug": "value",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Nama metrik",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Keterangan",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Sumber data",
+          "slug": "source",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "stats-section",
+      "name": "Bagian Statistik",
+      "category": null,
+      "description": "Rangkaian metrik dan informasi periode yang memberi konteks pada angka.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Periode data",
+          "slug": "period",
+          "type": "text"
+        },
+        {
+          "name": "Daftar statistik",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "stat-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gallery-section",
+      "name": "Galeri Foto",
+      "category": null,
+      "description": "Kumpulan foto dengan teks alternatif, caption, dan kredit per gambar.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar foto",
+          "slug": "photos",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "document-item",
+      "name": "Item Dokumen",
+      "category": null,
+      "description": "Dokumen unduhan dengan nama, deskripsi, dan tanggal penerbitan opsional.",
+      "fields": [
+        {
+          "name": "Judul dokumen",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Berkas",
+          "slug": "file",
+          "type": "file",
+          "required": true
+        },
+        {
+          "name": "Tanggal terbit",
+          "slug": "published_on",
+          "type": "date"
+        },
+        {
+          "name": "Label format atau ukuran",
+          "slug": "file_label",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "downloads-section",
+      "name": "Bagian Unduhan",
+      "category": null,
+      "description": "Daftar dokumen untuk formulir, laporan, pedoman, atau brosur.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar dokumen",
+          "slug": "documents",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "document-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq-item",
+      "name": "Pertanyaan dan Jawaban",
+      "category": null,
+      "description": "Satu pertanyaan dengan jawaban yang mendukung format teks kaya.",
+      "fields": [
+        {
+          "name": "Pertanyaan",
+          "slug": "question",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Jawaban",
+          "slug": "answer",
+          "type": "richText",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "faq-section",
+      "name": "Bagian FAQ",
+      "category": null,
+      "description": "Kumpulan pertanyaan umum yang dapat dirender sebagai accordion atau daftar.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Pertanyaan dan jawaban",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "faq-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "content-card",
+      "name": "Kartu Konten Kurasi",
+      "category": null,
+      "description": "Kartu berisi judul, ringkasan, gambar, dan tautan yang disusun manual.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Label pendek",
+          "slug": "label",
+          "type": "text"
+        },
+        {
+          "name": "Tautan",
+          "slug": "link",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "content-card-grid",
+      "name": "Kisi Konten Kurasi",
+      "category": null,
+      "description": "Kumpulan kartu kurasi manual untuk menyorot halaman, artikel, atau sumber daya.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Kartu pilihan",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "content-card"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tampilan kartu",
+          "slug": "card_variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "outline",
+                "value": "outline"
+              },
+              {
+                "label": "elevated",
+                "value": "elevated"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cta-banner",
+      "name": "Banner Ajakan Bertindak",
+      "category": null,
+      "description": "Judul, pesan, dan tombol untuk aksi seperti pendaftaran, pemesanan, atau konsultasi.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pesan",
+          "slug": "body",
+          "type": "textarea"
+        },
+        {
+          "name": "Tombol utama",
+          "slug": "primary_action",
+          "type": "button",
+          "required": true
+        },
+        {
+          "name": "Tombol kedua",
+          "slug": "secondary_action",
+          "type": "button"
+        },
+        {
+          "name": "Gambar pendamping",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "opening-hours-item",
+      "name": "Jam Operasional Harian",
+      "category": null,
+      "description": "Jadwal harian dengan jam buka, tutup, dan pengecualian yang dapat ditulis.",
+      "fields": [
+        {
+          "name": "Hari",
+          "slug": "day",
+          "type": "select",
+          "required": true,
+          "options": {
+            "choices": [
+              {
+                "label": "Senin",
+                "value": "mon"
+              },
+              {
+                "label": "Selasa",
+                "value": "tue"
+              },
+              {
+                "label": "Rabu",
+                "value": "wed"
+              },
+              {
+                "label": "Kamis",
+                "value": "thu"
+              },
+              {
+                "label": "Jumat",
+                "value": "fri"
+              },
+              {
+                "label": "Sabtu",
+                "value": "sat"
+              },
+              {
+                "label": "Minggu",
+                "value": "sun"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Jam buka",
+          "slug": "opens_at",
+          "type": "time"
+        },
+        {
+          "name": "Jam tutup",
+          "slug": "closes_at",
+          "type": "time"
+        },
+        {
+          "name": "Tutup",
+          "slug": "closed",
+          "type": "boolean"
+        },
+        {
+          "name": "Catatan jadwal",
+          "slug": "note",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "location-card",
+      "name": "Kartu Lokasi",
+      "category": null,
+      "description": "Alamat, koordinat, kontak, petunjuk arah, dan jam operasional untuk cabang atau kantor.",
+      "fields": [
+        {
+          "name": "Nama lokasi",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Alamat",
+          "slug": "address",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Koordinat",
+          "slug": "point",
+          "type": "location"
+        },
+        {
+          "name": "Tautan petunjuk arah",
+          "slug": "directions",
+          "type": "url"
+        },
+        {
+          "name": "Kontak",
+          "slug": "contact",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "contact-info"
+          }
+        },
+        {
+          "name": "Jam operasional",
+          "slug": "hours",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "opening-hours-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact-section",
+      "name": "Bagian Kontak dan Lokasi",
+      "category": null,
+      "description": "Informasi beberapa lokasi dan CTA untuk menghubungi organisasi.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar lokasi",
+          "slug": "locations",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "location-card"
+          }
+        },
+        {
+          "name": "Tombol kontak",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "service-item",
+      "name": "Kartu Layanan",
+      "category": null,
+      "description": "Ringkasan layanan bisnis atau publik, dengan ikon, status, dan tautan detail.",
+      "fields": [
+        {
+          "name": "Nama layanan",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "Label ketersediaan",
+          "slug": "status_label",
+          "type": "text"
+        },
+        {
+          "name": "Tautan detail",
+          "slug": "link",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "services-section",
+      "name": "Bagian Layanan",
+      "category": null,
+      "description": "Kumpulan kartu layanan yang dikurasi editor.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar layanan",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "service-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tampilan kartu",
+          "slug": "card_variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "outline",
+                "value": "outline"
+              },
+              {
+                "label": "elevated",
+                "value": "elevated"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "testimonial-item",
+      "name": "Item Testimoni",
+      "category": null,
+      "description": "Kutipan pelanggan dengan nama, peran, organisasi, dan foto yang telah diizinkan.",
+      "fields": [
+        {
+          "name": "Kutipan",
+          "slug": "quote",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Nama",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Jabatan atau peran",
+          "slug": "role",
+          "type": "text"
+        },
+        {
+          "name": "Organisasi",
+          "slug": "organization",
+          "type": "text"
+        },
+        {
+          "name": "Foto",
+          "slug": "portrait",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "testimonials-section",
+      "name": "Bagian Testimoni",
+      "category": null,
+      "description": "Kumpulan testimoni pilihan untuk landing page, profil perusahaan, atau halaman layanan.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar testimoni",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "testimonial-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tampilan kartu",
+          "slug": "card_variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "outline",
+                "value": "outline"
+              },
+              {
+                "label": "elevated",
+                "value": "elevated"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "logo-item",
+      "name": "Logo Mitra",
+      "category": null,
+      "description": "Logo organisasi dengan nama, versi untuk latar gelap, dan URL opsional.",
+      "fields": [
+        {
+          "name": "Nama organisasi",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Logo",
+          "slug": "logo",
+          "type": "media",
+          "required": true
+        },
+        {
+          "name": "Logo untuk latar gelap",
+          "slug": "dark_logo",
+          "type": "media"
+        },
+        {
+          "name": "URL website",
+          "slug": "website",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "slug": "logo-cloud",
+      "name": "Galeri Logo Mitra",
+      "category": null,
+      "description": "Kumpulan logo untuk mitra, klien, sponsor, atau organisasi pendukung.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar logo",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "logo-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "step-item",
+      "name": "Langkah Proses",
+      "category": null,
+      "description": "Petunjuk untuk satu langkah dengan urutan mengikuti susunan daftar.",
+      "fields": [
+        {
+          "name": "Nama langkah",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Petunjuk",
+          "slug": "instructions",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "Tautan",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "steps-section",
+      "name": "Bagian Langkah Proses",
+      "category": null,
+      "description": "Urutan petunjuk untuk onboarding, permohonan, atau prosedur layanan.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar langkah",
+          "slug": "items",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "step-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pricing-feature",
+      "name": "Fitur Paket",
+      "category": null,
+      "description": "Satu kemampuan paket beserta status ketersediaan dan keterangan.",
+      "fields": [
+        {
+          "name": "Nama fitur",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Termasuk dalam paket",
+          "slug": "included",
+          "type": "boolean"
+        },
+        {
+          "name": "Keterangan",
+          "slug": "note",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "pricing-plan",
+      "name": "Paket Harga",
+      "category": null,
+      "description": "Harga tampilan, periode, fitur, dan tombol paket. Harga tampilan mendukung berbagai mata uang atau label seperti Hubungi kami.",
+      "fields": [
+        {
+          "name": "Nama paket",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Harga tampilan",
+          "slug": "price_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Periode penagihan",
+          "slug": "billing_period",
+          "type": "text"
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Paket unggulan",
+          "slug": "featured",
+          "type": "boolean"
+        },
+        {
+          "name": "Rincian fitur",
+          "slug": "features",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "pricing-feature"
+          }
+        },
+        {
+          "name": "Tombol paket",
+          "slug": "action",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "slug": "pricing-section",
+      "name": "Bagian Harga",
+      "category": null,
+      "description": "Kumpulan paket yang dapat dibaca berdampingan dengan catatan harga opsional.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar paket",
+          "slug": "plans",
+          "type": "component",
+          "required": true,
+          "options": {
+            "repeatable": true,
+            "componentSlug": "pricing-plan"
+          }
+        },
+        {
+          "name": "Catatan harga",
+          "slug": "note",
+          "type": "textarea"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        },
+        {
+          "name": "Kolom desktop",
+          "slug": "columns_desktop",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              },
+              {
+                "label": "3",
+                "value": "3"
+              },
+              {
+                "label": "4",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Kolom seluler",
+          "slug": "columns_mobile",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "1",
+                "value": "1"
+              },
+              {
+                "label": "2",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tampilan kartu",
+          "slug": "card_variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "solid",
+                "value": "solid"
+              },
+              {
+                "label": "outline",
+                "value": "outline"
+              },
+              {
+                "label": "elevated",
+                "value": "elevated"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "starter-latest-posts",
+      "name": "Daftar Post Beranda",
+      "category": null,
+      "description": "Blok opsional untuk workspace dengan koleksi posts. Render hanya jika koleksi tersedia dan berisi artikel terbit. enabled=false menyembunyikan blok.",
+      "fields": [
+        {
+          "name": "Tampilkan Daftar Post",
+          "slug": "enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "Judul Bagian",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Pengantar",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Sumber Post",
+          "slug": "source",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Post terbaru",
+                "value": "latest"
+              },
+              {
+                "label": "Post unggulan",
+                "value": "featured"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Jumlah Maksimum Post",
+          "slug": "limit",
+          "type": "number"
+        },
+        {
+          "name": "Tautan Semua Post",
+          "slug": "all_posts",
+          "type": "component",
+          "options": {
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "article-source",
+      "name": "Sumber Artikel",
+      "category": null,
+      "description": "Nama sumber, judul referensi, tautan, dan tanggal akses.",
+      "fields": [
+        {
+          "name": "Nama sumber",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Judul rujukan",
+          "slug": "reference_title",
+          "type": "text"
+        },
+        {
+          "name": "URL rujukan",
+          "slug": "url",
+          "type": "url"
+        },
+        {
+          "name": "Tanggal akses",
+          "slug": "accessed_on",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "slug": "article-correction",
+      "name": "Koreksi Artikel",
+      "category": null,
+      "description": "Catatan koreksi beserta waktu perubahan yang ditampilkan bersama artikel.",
+      "fields": [
+        {
+          "name": "Tanggal koreksi",
+          "slug": "corrected_at",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "Isi koreksi",
+          "slug": "message",
+          "type": "richText",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "article-notes",
+      "name": "Catatan Editorial Artikel",
+      "category": null,
+      "description": "Sumber rujukan, catatan koreksi, dan informasi tambahan di akhir artikel.",
+      "fields": [
+        {
+          "name": "Daftar sumber",
+          "slug": "sources",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "article-source"
+          }
+        },
+        {
+          "name": "Daftar koreksi",
+          "slug": "corrections",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "article-correction"
+          }
+        },
+        {
+          "name": "Catatan redaksi",
+          "slug": "editor_note",
+          "type": "richText"
+        }
+      ]
+    },
+    {
+      "slug": "language-option",
+      "name": "Pilihan Bahasa",
+      "category": null,
+      "description": "Label bahasa, kode locale, dan tautan ke versi bahasa yang tersedia.",
+      "fields": [
+        {
+          "name": "Nama bahasa",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Kode locale",
+          "slug": "locale",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Tujuan versi bahasa",
+          "slug": "href",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "language-switcher",
+      "name": "Pemilih Bahasa",
+      "category": null,
+      "description": "Daftar versi bahasa yang dapat ditampilkan jika website memiliki rute terjemahan.",
+      "fields": [
+        {
+          "name": "Label kontrol",
+          "slug": "label",
+          "type": "text"
+        },
+        {
+          "name": "Bahasa tersedia",
+          "slug": "options",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "language-option"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "collection-feed",
+      "name": "Sumber koleksi",
+      "category": null,
+      "description": "Konfigurasi opsional untuk renderer. Gunakan koleksi terbit dalam workspace aktif, petakan slug field, dan batasi jumlah hasil.",
+      "fields": [
+        {
+          "name": "Sumber",
+          "slug": "mode",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kurasi manual",
+                "value": "manual"
+              },
+              {
+                "label": "Koleksi CMS",
+                "value": "collection"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Slug koleksi",
+          "slug": "collection_slug",
+          "type": "text"
+        },
+        {
+          "name": "Field judul",
+          "slug": "title_field",
+          "type": "text"
+        },
+        {
+          "name": "Field ringkasan",
+          "slug": "summary_field",
+          "type": "text"
+        },
+        {
+          "name": "Field gambar",
+          "slug": "image_field",
+          "type": "text"
+        },
+        {
+          "name": "Field slug",
+          "slug": "slug_field",
+          "type": "text"
+        },
+        {
+          "name": "Field tanggal",
+          "slug": "date_field",
+          "type": "text"
+        },
+        {
+          "name": "Pola rute detail",
+          "slug": "detail_path",
+          "type": "text"
+        },
+        {
+          "name": "Field pengurutan",
+          "slug": "sort_field",
+          "type": "text"
+        },
+        {
+          "name": "Urutan",
+          "slug": "sort_direction",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Naik",
+                "value": "asc"
+              },
+              {
+                "label": "Turun",
+                "value": "desc"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Jumlah maksimum",
+          "slug": "limit",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "slug": "section-state",
+      "name": "Pesan status section",
+      "category": null,
+      "description": "Pesan saat data kosong atau gagal dimuat.",
+      "fields": [
+        {
+          "name": "Judul saat kosong",
+          "slug": "empty_title",
+          "type": "text"
+        },
+        {
+          "name": "Pesan saat kosong",
+          "slug": "empty_message",
+          "type": "textarea"
+        },
+        {
+          "name": "Pesan saat gagal",
+          "slug": "error_message",
+          "type": "textarea"
+        },
+        {
+          "name": "Tombol opsional",
+          "slug": "action",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "slug": "filter-option",
+      "name": "Pilihan filter",
+      "category": null,
+      "description": "Label dan nilai pilihan filter koleksi.",
+      "fields": [
+        {
+          "name": "Label",
+          "slug": "label",
+          "type": "text"
+        },
+        {
+          "name": "Nilai",
+          "slug": "value",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "filter-group",
+      "name": "Kelompok filter",
+      "category": null,
+      "description": "Field koleksi dan pilihan filter yang diizinkan.",
+      "fields": [
+        {
+          "name": "Label",
+          "slug": "label",
+          "type": "text"
+        },
+        {
+          "name": "Field koleksi",
+          "slug": "field_slug",
+          "type": "text"
+        },
+        {
+          "name": "Pilihan",
+          "slug": "options",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "filter-option"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "filter-bar",
+      "name": "Pencarian dan filter",
+      "category": null,
+      "description": "Kontrol pencarian dan filter untuk daftar konten.",
+      "fields": [
+        {
+          "name": "Label pencarian",
+          "slug": "search_label",
+          "type": "text"
+        },
+        {
+          "name": "Placeholder",
+          "slug": "placeholder",
+          "type": "text"
+        },
+        {
+          "name": "Kelompok filter",
+          "slug": "filters",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "filter-group"
+          }
+        },
+        {
+          "name": "Label hapus filter",
+          "slug": "reset_label",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "pagination-labels",
+      "name": "Teks Paginasi",
+      "category": null,
+      "description": "Label yang dipakai frontend untuk kontrol halaman hasil pencarian dan daftar konten.",
+      "fields": [
+        {
+          "name": "Label sebelumnya",
+          "slug": "previous_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label berikutnya",
+          "slug": "next_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label aksesibilitas",
+          "slug": "navigation_label",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "pagination-settings",
+      "name": "Pengaturan pagination",
+      "category": null,
+      "description": "Ukuran halaman, mode navigasi dan label.",
+      "fields": [
+        {
+          "name": "Item per halaman",
+          "slug": "page_size",
+          "type": "number"
+        },
+        {
+          "name": "Mode",
+          "slug": "mode",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Nomor halaman",
+                "value": "pages"
+              },
+              {
+                "label": "Muat lagi",
+                "value": "load_more"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Label muat lagi",
+          "slug": "load_more_label",
+          "type": "text"
+        },
+        {
+          "name": "Label navigasi",
+          "slug": "labels",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "pagination-labels"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mega-menu-group",
+      "name": "Grup mega menu",
+      "category": null,
+      "description": "Kelompok tautan untuk navigasi portal.",
+      "fields": [
+        {
+          "name": "Judul grup",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Tautan",
+          "slug": "links",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sidebar-navigation",
+      "name": "Navigasi Sidebar",
+      "category": null,
+      "description": "Menu samping untuk dokumentasi, layanan publik, atau bagian akun.",
+      "fields": [
+        {
+          "name": "Judul sidebar",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Daftar menu",
+          "slug": "menu",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "menu-item"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "utility-links",
+      "name": "Tautan Utilitas",
+      "category": null,
+      "description": "Kelompok tautan legal, aksesibilitas, peta situs, atau bantuan untuk bagian bawah situs.",
+      "fields": [
+        {
+          "name": "Label navigasi",
+          "slug": "label",
+          "type": "text"
+        },
+        {
+          "name": "Daftar tautan",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "breadcrumb",
+      "name": "Breadcrumb",
+      "category": null,
+      "description": "Urutan tautan induk dan label halaman saat ini untuk konteks navigasi.",
+      "fields": [
+        {
+          "name": "Halaman induk",
+          "slug": "ancestors",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Halaman aktif",
+          "slug": "current_label",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "hero-slide",
+      "name": "Slide Hero",
+      "category": null,
+      "description": "Satu slide dengan gambar, judul, deskripsi, dan tombol tindakan.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar slide",
+          "slug": "visual",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          },
+          "required": true
+        },
+        {
+          "name": "Tombol",
+          "slug": "action",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "slug": "hero-carousel",
+      "name": "Karusel Hero",
+      "category": null,
+      "description": "Rangkaian slide hero yang dapat ditampilkan dengan kontrol navigasi.",
+      "fields": [
+        {
+          "name": "Label aksesibilitas karusel",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Daftar slide",
+          "slug": "slides",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "hero-slide"
+          },
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "promotion-banner",
+      "name": "Banner Promosi",
+      "category": null,
+      "description": "Materi kampanye dengan gambar, CTA, dan waktu tayang opsional.",
+      "fields": [
+        {
+          "name": "Judul promosi",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Tombol promosi",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "Mulai promosi",
+          "slug": "starts_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Akhir promosi",
+          "slug": "ends_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "timeline-item",
+      "name": "Item Linimasa",
+      "category": null,
+      "description": "Tonggak, kejadian, atau perubahan dengan tanggal tampilan yang fleksibel.",
+      "fields": [
+        {
+          "name": "Tanggal atau periode",
+          "slug": "period",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Judul",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Keterangan",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Tautan",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "timeline-section",
+      "name": "Bagian Linimasa",
+      "category": null,
+      "description": "Urutan tonggak untuk sejarah organisasi, peta jalan, atau riwayat proyek.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Peristiwa",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "timeline-item"
+          },
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "video-section",
+      "name": "Bagian Video",
+      "category": null,
+      "description": "Video dari URL yang dapat diolah frontend, dengan poster dan transkrip opsional.",
+      "fields": [
+        {
+          "name": "Judul video",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "URL video",
+          "slug": "video_url",
+          "type": "url",
+          "required": true
+        },
+        {
+          "name": "Gambar sampul",
+          "slug": "poster",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Keterangan",
+          "slug": "caption",
+          "type": "textarea"
+        },
+        {
+          "name": "Transkrip",
+          "slug": "transcript",
+          "type": "richText"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "quote-block",
+      "name": "Kutipan Editorial",
+      "category": null,
+      "description": "Kutipan dengan atribusi penulis dan sumber opsional.",
+      "fields": [
+        {
+          "name": "Kutipan",
+          "slug": "quote",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Penulis atau narasumber",
+          "slug": "author",
+          "type": "text"
+        },
+        {
+          "name": "Peran narasumber",
+          "slug": "role",
+          "type": "text"
+        },
+        {
+          "name": "Tautan sumber",
+          "slug": "source",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "callout",
+      "name": "Kotak Informasi",
+      "category": null,
+      "description": "Pesan editorial dengan tingkat penekanan, ikon, dan tautan tindakan.",
+      "fields": [
+        {
+          "name": "Tingkat pesan",
+          "slug": "tone",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Informasi",
+                "value": "info"
+              },
+              {
+                "label": "Berhasil",
+                "value": "success"
+              },
+              {
+                "label": "Perhatian",
+                "value": "warning"
+              },
+              {
+                "label": "Penting",
+                "value": "important"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Judul",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Isi",
+          "slug": "body",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "name": "Tombol",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "table-cell",
+      "name": "Sel Tabel",
+      "category": null,
+      "description": "Satu nilai tampilan untuk tabel editorial sederhana.",
+      "fields": [
+        {
+          "name": "Isi sel",
+          "slug": "value",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "table-row",
+      "name": "Baris Tabel",
+      "category": null,
+      "description": "Satu baris sel dalam urutan kolom yang sama dengan header tabel.",
+      "fields": [
+        {
+          "name": "Sel berurutan",
+          "slug": "cells",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "table-cell"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "data-table",
+      "name": "Tabel Data Editorial",
+      "category": null,
+      "description": "Tabel sederhana dengan header, baris, dan sumber data yang dapat diedit.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Judul kolom",
+          "slug": "columns",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "table-cell"
+          },
+          "required": true
+        },
+        {
+          "name": "Baris data",
+          "slug": "rows",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "table-row"
+          },
+          "required": true
+        },
+        {
+          "name": "Sumber",
+          "slug": "source",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Keterangan tabel",
+          "slug": "caption",
+          "type": "textarea"
+        },
+        {
+          "name": "Tampilan seluler",
+          "slug": "mobile_layout",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Gulir horizontal",
+                "value": "scroll"
+              },
+              {
+                "label": "Bertumpuk",
+                "value": "stacked"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tab-item",
+      "name": "Item Tab",
+      "category": null,
+      "description": "Label dan konten sebuah tab yang dapat dihubungkan memakai key unik di dalam blok.",
+      "fields": [
+        {
+          "name": "Key tab",
+          "slug": "key",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label tab",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Isi tab",
+          "slug": "body",
+          "type": "richText",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "tabs-section",
+      "name": "Bagian Tab",
+      "category": null,
+      "description": "Sekumpulan panel tab dengan judul dan key tab aktif opsional.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Daftar tab",
+          "slug": "tabs",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "tab-item"
+          },
+          "required": true
+        },
+        {
+          "name": "Key tab aktif awal",
+          "slug": "initial_key",
+          "type": "text"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "section-divider",
+      "name": "Pemisah Bagian",
+      "category": null,
+      "description": "Kontrol editorial sederhana untuk memisahkan dua blok berdekatan.",
+      "fields": [
+        {
+          "name": "Bentuk pemisah",
+          "slug": "variant",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Garis",
+                "value": "line"
+              },
+              {
+                "label": "Jarak",
+                "value": "space"
+              }
+            ]
+          },
+          "required": true
+        },
+        {
+          "name": "Jarak vertikal",
+          "slug": "spacing",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kecil",
+                "value": "small"
+              },
+              {
+                "label": "Sedang",
+                "value": "medium"
+              },
+              {
+                "label": "Besar",
+                "value": "large"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "quick-links",
+      "name": "Tautan Cepat",
+      "category": null,
+      "description": "Kumpulan tautan prioritas untuk layanan, kategori, atau halaman populer.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Daftar tautan",
+          "slug": "links",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          },
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "toc-item",
+      "name": "Item Daftar Isi",
+      "category": null,
+      "description": "Judul bagian dan anchor yang sesuai dengan ID judul di halaman.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Anchor termasuk tanda pagar",
+          "slug": "anchor",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "table-of-contents",
+      "name": "Daftar Isi",
+      "category": null,
+      "description": "Tautan lompat ke bagian halaman untuk artikel panjang, dokumentasi, dan panduan.",
+      "fields": [
+        {
+          "name": "Label daftar isi",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Daftar bagian",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "toc-item"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "related-content",
+      "name": "Konten Terkait",
+      "category": null,
+      "description": "Tautan dan kartu terkait yang dikurasi editor untuk akhir artikel atau halaman detail.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text"
+        },
+        {
+          "name": "Daftar kartu terkait",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "content-card"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "team-member",
+      "name": "Profil Anggota Tim",
+      "category": null,
+      "description": "Nama, jabatan, foto, dan bio untuk halaman tim, pimpinan, atau kontributor.",
+      "fields": [
+        {
+          "name": "Nama lengkap",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Jabatan atau peran",
+          "slug": "role",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Biografi",
+          "slug": "bio",
+          "type": "richText"
+        },
+        {
+          "name": "Foto profil",
+          "slug": "portrait",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Tautan profil",
+          "slug": "profile_link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "team-section",
+      "name": "Bagian Tim",
+      "category": null,
+      "description": "Kumpulan profil tim, pimpinan, atau narasumber.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Anggota tim",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "team-member"
+          },
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "portfolio-item",
+      "name": "Kartu Portofolio",
+      "category": null,
+      "description": "Ringkasan proyek, gambar, nama klien opsional, dan tautan studi kasus.",
+      "fields": [
+        {
+          "name": "Nama proyek",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Nama klien",
+          "slug": "client",
+          "type": "text"
+        },
+        {
+          "name": "Kategori proyek",
+          "slug": "category",
+          "type": "text"
+        },
+        {
+          "name": "Gambar proyek",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Tautan studi kasus",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "portfolio-section",
+      "name": "Bagian Portofolio",
+      "category": null,
+      "description": "Kumpulan pekerjaan atau studi kasus pilihan untuk profil organisasi.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar proyek",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "portfolio-item"
+          },
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "review-item",
+      "name": "Ulasan Pilihan",
+      "category": null,
+      "description": "Ulasan yang dikurasi editor dengan rating 1–5, atribusi, dan sumber opsional.",
+      "fields": [
+        {
+          "name": "Judul ulasan",
+          "slug": "title",
+          "type": "text"
+        },
+        {
+          "name": "Isi ulasan",
+          "slug": "body",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Nama pengulas",
+          "slug": "reviewer",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Rating",
+          "slug": "rating",
+          "type": "rating",
+          "required": true
+        },
+        {
+          "name": "Tanggal ulasan",
+          "slug": "date",
+          "type": "date"
+        },
+        {
+          "name": "Sumber ulasan",
+          "slug": "source",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "reviews-section",
+      "name": "Bagian Ulasan",
+      "category": null,
+      "description": "Daftar ulasan pilihan untuk produk, layanan, atau tempat usaha.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Ulasan",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "review-item"
+          },
+          "required": true
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "event-card",
+      "name": "Kartu Agenda",
+      "category": null,
+      "description": "Ringkasan agenda, jadwal, lokasi, gambar, dan tautan detail atau registrasi.",
+      "fields": [
+        {
+          "name": "Judul agenda",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Mulai",
+          "slug": "starts_at",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "Selesai",
+          "slug": "ends_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Lokasi atau kanal online",
+          "slug": "venue",
+          "type": "text"
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Tombol detail atau registrasi",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "Zona waktu IANA",
+          "slug": "timezone",
+          "type": "text"
+        },
+        {
+          "name": "Jenis acara",
+          "slug": "event_mode",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Luring",
+                "value": "onsite"
+              },
+              {
+                "label": "Daring",
+                "value": "online"
+              },
+              {
+                "label": "Hibrida",
+                "value": "hybrid"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tautan acara daring",
+          "slug": "online_url",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "slug": "events-section",
+      "name": "Bagian Agenda",
+      "category": null,
+      "description": "Daftar agenda yang dipilih editor, dengan tautan menuju kalender lengkap.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar agenda",
+          "slug": "events",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "event-card"
+          }
+        },
+        {
+          "name": "Tautan semua agenda",
+          "slug": "all_events",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Sumber koleksi",
+          "slug": "feed",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "collection-feed"
+          }
+        },
+        {
+          "name": "Pesan status",
+          "slug": "state",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-state"
+          }
+        },
+        {
+          "name": "Pencarian dan filter",
+          "slug": "filters",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "filter-bar"
+          }
+        },
+        {
+          "name": "Navigasi halaman",
+          "slug": "pagination",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "pagination-settings"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "article-card",
+      "name": "Kartu Artikel Kurasi",
+      "category": null,
+      "description": "Judul, kategori, ringkasan, gambar, dan tautan artikel pilihan editor.",
+      "fields": [
+        {
+          "name": "Judul artikel",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Kategori",
+          "slug": "category",
+          "type": "text"
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Tanggal terbit",
+          "slug": "published_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Gambar artikel",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Tautan artikel",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "article-grid",
+      "name": "Kisi Artikel Kurasi",
+      "category": null,
+      "description": "Daftar artikel pilihan untuk beranda redaksi atau area rekomendasi.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Artikel pilihan",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "article-card"
+          }
+        },
+        {
+          "name": "Tautan semua artikel",
+          "slug": "all_articles",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Sumber koleksi",
+          "slug": "feed",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "collection-feed"
+          }
+        },
+        {
+          "name": "Pesan status",
+          "slug": "state",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-state"
+          }
+        },
+        {
+          "name": "Pencarian dan filter",
+          "slug": "filters",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "filter-bar"
+          }
+        },
+        {
+          "name": "Navigasi halaman",
+          "slug": "pagination",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "pagination-settings"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "article-byline",
+      "name": "Atribusi Artikel",
+      "category": null,
+      "description": "Atribusi editorial yang dapat memuat penulis, editor, serta tanggal terbit dan pembaruan.",
+      "fields": [
+        {
+          "name": "Penulis",
+          "slug": "author",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Tautan penulis",
+          "slug": "author_link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Editor",
+          "slug": "editor",
+          "type": "text"
+        },
+        {
+          "name": "Waktu terbit",
+          "slug": "published_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Waktu diperbarui",
+          "slug": "updated_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "slug": "product-card",
+      "name": "Kartu Produk Kurasi",
+      "category": null,
+      "description": "Ringkasan produk untuk katalog manual, dengan gambar, harga tampilan, dan tautan.",
+      "fields": [
+        {
+          "name": "Nama produk",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Foto produk",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Harga tampilan",
+          "slug": "price_label",
+          "type": "text"
+        },
+        {
+          "name": "Label ketersediaan",
+          "slug": "availability",
+          "type": "text"
+        },
+        {
+          "name": "Tautan produk",
+          "slug": "link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "product-grid",
+      "name": "Kisi Produk Kurasi",
+      "category": null,
+      "description": "Kumpulan produk pilihan untuk landing page atau katalog kecil.",
+      "fields": [
+        {
+          "name": "Judul bagian",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Daftar produk",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "product-card"
+          }
+        },
+        {
+          "name": "Tautan katalog",
+          "slug": "all_products",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Sumber koleksi",
+          "slug": "feed",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "collection-feed"
+          }
+        },
+        {
+          "name": "Pesan status",
+          "slug": "state",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-state"
+          }
+        },
+        {
+          "name": "Pencarian dan filter",
+          "slug": "filters",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "filter-bar"
+          }
+        },
+        {
+          "name": "Navigasi halaman",
+          "slug": "pagination",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "pagination-settings"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "product-spec",
+      "name": "Spesifikasi Produk",
+      "category": null,
+      "description": "Satu pasangan nama dan nilai spesifikasi, misalnya bahan, ukuran, atau berat.",
+      "fields": [
+        {
+          "name": "Nama spesifikasi",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Nilai spesifikasi",
+          "slug": "value",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "product-details",
+      "name": "Detail Konten Produk",
+      "category": null,
+      "description": "Konten detail yang dapat dipasang pada collection Produk, termasuk gambar, spesifikasi, dan kebijakan.",
+      "fields": [
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Deskripsi produk",
+          "slug": "description",
+          "type": "richText"
+        },
+        {
+          "name": "Foto produk",
+          "slug": "photos",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Spesifikasi",
+          "slug": "specs",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "product-spec"
+          }
+        },
+        {
+          "name": "Catatan pengiriman",
+          "slug": "shipping_note",
+          "type": "richText"
+        },
+        {
+          "name": "Kebijakan pengembalian",
+          "slug": "returns_link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "commerce-policy-links",
+      "name": "Tautan Kebijakan Toko",
+      "category": null,
+      "description": "Tautan pengiriman, pengembalian, pembayaran, dan bantuan pelanggan untuk etalase.",
+      "fields": [
+        {
+          "name": "Kebijakan pengiriman",
+          "slug": "shipping",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Kebijakan pengembalian",
+          "slug": "returns",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Informasi pembayaran",
+          "slug": "payment",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Bantuan pelanggan",
+          "slug": "support",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cafe-menu-item",
+      "name": "Item Menu Kafe",
+      "category": null,
+      "description": "Nama sajian, uraian, foto, harga rupiah, dan label alergen yang dikelola editor.",
+      "fields": [
+        {
+          "name": "Nama sajian",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Deskripsi",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Foto sajian",
+          "slug": "image",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "image-item"
+          }
+        },
+        {
+          "name": "Harga rupiah",
+          "slug": "price",
+          "type": "currency",
+          "required": true
+        },
+        {
+          "name": "Label diet atau alergen",
+          "slug": "dietary_labels",
+          "type": "tags"
+        },
+        {
+          "name": "Sedang tidak tersedia",
+          "slug": "unavailable",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "slug": "cafe-menu-section",
+      "name": "Kategori Menu Kafe",
+      "category": null,
+      "description": "Kelompok item menu seperti kopi, minuman nonkopi, dan makanan.",
+      "fields": [
+        {
+          "name": "Nama kategori",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pengantar",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Daftar sajian",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "cafe-menu-item"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "service-requirement",
+      "name": "Persyaratan Layanan",
+      "category": null,
+      "description": "Persyaratan atau berkas yang perlu disiapkan pengguna sebelum mengajukan layanan.",
+      "fields": [
+        {
+          "name": "Nama persyaratan",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Penjelasan",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Wajib disiapkan",
+          "slug": "mandatory",
+          "type": "boolean"
+        },
+        {
+          "name": "Unduh contoh",
+          "slug": "example",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "document-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "service-detail",
+      "name": "Rincian Layanan",
+      "category": null,
+      "description": "Syarat, prosedur, waktu penyelesaian, biaya, kontak, dan tindakan pengajuan.",
+      "fields": [
+        {
+          "name": "Ringkasan layanan",
+          "slug": "summary",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Pengguna yang memenuhi syarat",
+          "slug": "eligibility",
+          "type": "richText"
+        },
+        {
+          "name": "Persyaratan",
+          "slug": "requirements",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "service-requirement"
+          }
+        },
+        {
+          "name": "Prosedur",
+          "slug": "steps",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "step-item"
+          }
+        },
+        {
+          "name": "Waktu penyelesaian",
+          "slug": "processing_time",
+          "type": "text"
+        },
+        {
+          "name": "Biaya tampilan",
+          "slug": "fee_label",
+          "type": "text"
+        },
+        {
+          "name": "Kontak layanan",
+          "slug": "contact",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "contact-info"
+          }
+        },
+        {
+          "name": "Tombol pengajuan",
+          "slug": "action",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "slug": "contact-form-copy",
+      "name": "Teks Formulir Kontak",
+      "category": null,
+      "description": "Konten, label field, pesan umpan balik, dan tautan privasi untuk formulir kontak frontend.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "heading",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pengantar",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Label nama",
+          "slug": "name_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label email",
+          "slug": "email_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label pesan",
+          "slug": "message_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Label kirim",
+          "slug": "submit_label",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Pesan berhasil",
+          "slug": "success_message",
+          "type": "text"
+        },
+        {
+          "name": "Pesan gagal",
+          "slug": "error_message",
+          "type": "text"
+        },
+        {
+          "name": "Kebijakan privasi",
+          "slug": "privacy_link",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "link-item"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "form-section",
+      "name": "Formulir workspace",
+      "category": null,
+      "description": "Referensi ke formulir yang disediakan backend workspace. Renderer mengaktifkan pengiriman hanya bila tujuan tersedia.",
+      "fields": [
+        {
+          "name": "Judul dan pengantar",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "ID formulir workspace",
+          "slug": "form_key",
+          "type": "text"
+        },
+        {
+          "name": "Label dan pesan",
+          "slug": "copy",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "contact-form-copy"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "map-section",
+      "name": "Peta lokasi",
+      "category": null,
+      "description": "Peta lokasi dengan alternatif daftar alamat dan tautan petunjuk arah.",
+      "fields": [
+        {
+          "name": "Judul dan pengantar",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Lokasi",
+          "slug": "locations",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "location-card"
+          }
+        },
+        {
+          "name": "Tinggi peta (px)",
+          "slug": "height",
+          "type": "number"
+        },
+        {
+          "name": "Tampilkan daftar lokasi",
+          "slug": "show_list",
+          "type": "boolean"
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "directory-section",
+      "name": "Direktori",
+      "category": null,
+      "description": "Direktori organisasi, kantor, sekolah atau usaha.",
+      "fields": [
+        {
+          "name": "Judul dan pengantar",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Entri pilihan",
+          "slug": "items",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "content-card"
+          }
+        },
+        {
+          "name": "Tampilan",
+          "slug": "layout",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Daftar",
+                "value": "list"
+              },
+              {
+                "label": "Kisi",
+                "value": "grid"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Sumber koleksi",
+          "slug": "feed",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "collection-feed"
+          }
+        },
+        {
+          "name": "Pesan status",
+          "slug": "state",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-state"
+          }
+        },
+        {
+          "name": "Pencarian dan filter",
+          "slug": "filters",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "filter-bar"
+          }
+        },
+        {
+          "name": "Navigasi halaman",
+          "slug": "pagination",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "pagination-settings"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "document-library",
+      "name": "Pustaka dokumen",
+      "category": null,
+      "description": "Arsip dokumen manual atau berbasis koleksi dengan pencarian dan filter.",
+      "fields": [
+        {
+          "name": "Judul dan pengantar",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-heading"
+          }
+        },
+        {
+          "name": "Dokumen pilihan",
+          "slug": "documents",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "document-item"
+          }
+        },
+        {
+          "name": "Sumber koleksi",
+          "slug": "feed",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "collection-feed"
+          }
+        },
+        {
+          "name": "Pesan status",
+          "slug": "state",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-state"
+          }
+        },
+        {
+          "name": "Pencarian dan filter",
+          "slug": "filters",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "filter-bar"
+          }
+        },
+        {
+          "name": "Navigasi halaman",
+          "slug": "pagination",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "pagination-settings"
+          }
+        },
+        {
+          "name": "Pengaturan section",
+          "slug": "settings",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "section-settings"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page-sections",
+      "name": "Bagian Halaman Fleksibel",
+      "category": null,
+      "description": "Pembuka opsional dan blok konten terurut. Gunakan satu judul utama dari pembuka atau Hero.",
+      "fields": [
+        {
+          "name": "Pembuka halaman",
+          "slug": "intro",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "page-intro"
+          }
+        },
+        {
+          "name": "Blok halaman",
+          "slug": "sections",
+          "type": "repeater",
+          "options": {
+            "allowedComponents": [
+              "hero-section",
+              "hero-carousel",
+              "richtext-section",
+              "text-media-section",
+              "feature-grid",
+              "stats-section",
+              "gallery-section",
+              "video-section",
+              "content-card-grid",
+              "related-content",
+              "logo-cloud",
+              "steps-section",
+              "timeline-section",
+              "quote-block",
+              "callout",
+              "data-table",
+              "tabs-section",
+              "section-divider",
+              "quick-links",
+              "table-of-contents",
+              "downloads-section",
+              "faq-section",
+              "cta-banner",
+              "promotion-banner",
+              "services-section",
+              "team-section",
+              "portfolio-section",
+              "testimonials-section",
+              "reviews-section",
+              "pricing-section",
+              "contact-section",
+              "map-section",
+              "events-section",
+              "article-grid",
+              "product-grid",
+              "directory-section",
+              "document-library",
+              "cafe-menu-section",
+              "starter-latest-posts",
+              "form-section",
+              "newsletter-section",
+              "search-box"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "site-header",
+      "name": "Header Situs",
+      "category": null,
+      "description": "Navigasi, tombol, dan pengumuman header. Identitas merek dikelola pada Pengaturan Situs.",
+      "fields": [
+        {
+          "name": "Menu utama",
+          "slug": "menu",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "menu-item"
+          }
+        },
+        {
+          "name": "Menu khusus seluler",
+          "slug": "mobile_menu",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "menu-item"
+          }
+        },
+        {
+          "name": "Mega menu",
+          "slug": "mega_menu",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "mega-menu-group"
+          }
+        },
+        {
+          "name": "Tombol utama",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "Pengumuman",
+          "slug": "announcement",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "announcement-bar"
+          }
+        },
+        {
+          "name": "Header melekat",
+          "slug": "sticky",
+          "type": "boolean"
+        },
+        {
+          "name": "Tampilkan pencarian",
+          "slug": "show_search",
+          "type": "boolean"
+        },
+        {
+          "name": "Label Buka Menu Seluler",
+          "slug": "mobile_menu_open_label",
+          "type": "text"
+        },
+        {
+          "name": "Label Tutup Menu Seluler",
+          "slug": "mobile_menu_close_label",
+          "type": "text"
+        },
+        {
+          "name": "Tampilkan Pemilih Tema",
+          "slug": "show_theme_switcher",
+          "type": "boolean"
+        },
+        {
+          "name": "Susunan",
+          "slug": "layout",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Logo kiri",
+                "value": "classic"
+              },
+              {
+                "label": "Logo tengah",
+                "value": "centered"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tinggi desktop (px)",
+          "slug": "desktop_height",
+          "type": "number"
+        },
+        {
+          "name": "Tinggi seluler (px)",
+          "slug": "mobile_height",
+          "type": "number"
+        },
+        {
+          "name": "Latar",
+          "slug": "surface",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Solid",
+                "value": "solid"
+              },
+              {
+                "label": "Transparan",
+                "value": "transparent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Padding horizontal (px)",
+          "slug": "padding_inline",
+          "type": "number"
+        },
+        {
+          "name": "Padding vertikal (px)",
+          "slug": "padding_block",
+          "type": "number"
+        },
+        {
+          "name": "Tampilkan garis pemisah",
+          "slug": "show_divider",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "slug": "site-footer",
+      "name": "Footer Situs",
+      "category": null,
+      "description": "Kolom navigasi, kontak, media sosial, dan tautan legal. Identitas merek dikelola pada Pengaturan Situs.",
+      "fields": [
+        {
+          "name": "Deskripsi singkat",
+          "slug": "description",
+          "type": "textarea"
+        },
+        {
+          "name": "Kolom navigasi",
+          "slug": "columns",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "footer-column"
+          }
+        },
+        {
+          "name": "Informasi kontak",
+          "slug": "contact",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "contact-info"
+          }
+        },
+        {
+          "name": "Media sosial",
+          "slug": "social_links",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "social-link"
+          }
+        },
+        {
+          "name": "Tautan legal",
+          "slug": "legal_links",
+          "type": "component",
+          "options": {
+            "repeatable": true,
+            "componentSlug": "link-item"
+          }
+        },
+        {
+          "name": "Tautan utilitas",
+          "slug": "utility_links",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "utility-links"
+          }
+        },
+        {
+          "name": "Teks hak cipta",
+          "slug": "copyright",
+          "type": "text"
+        },
+        {
+          "name": "Teks newsletter",
+          "slug": "newsletter",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "newsletter-section"
+          }
+        },
+        {
+          "name": "Tampilkan Tombol Kembali ke Atas",
+          "slug": "show_back_to_top",
+          "type": "boolean"
+        },
+        {
+          "name": "Label Tombol Kembali ke Atas",
+          "slug": "back_to_top_label",
+          "type": "text"
+        },
+        {
+          "name": "Susunan",
+          "slug": "layout",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Kolom",
+                "value": "columns"
+              },
+              {
+                "label": "Bertumpuk",
+                "value": "stacked"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Lebar",
+          "slug": "width",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Lebar konten",
+                "value": "content"
+              },
+              {
+                "label": "Penuh",
+                "value": "full"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Latar",
+          "slug": "surface",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Standar",
+                "value": "default"
+              },
+              {
+                "label": "Lembut",
+                "value": "muted"
+              },
+              {
+                "label": "Aksen",
+                "value": "accent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Padding horizontal (px)",
+          "slug": "padding_inline",
+          "type": "number"
+        },
+        {
+          "name": "Padding vertikal (px)",
+          "slug": "padding_block",
+          "type": "number"
+        },
+        {
+          "name": "Tampilkan garis pemisah",
+          "slug": "show_divider",
+          "type": "boolean"
+        }
+      ]
+    }
+  ],
+  "singles": [
+    {
+      "slug": "site-settings",
+      "name": "Pengaturan Situs",
+      "description": "Identitas, tema, navigasi, footer, pencarian, dan metadata default situs.",
+      "fields": [
+        {
+          "name": "Identitas dan Logo",
+          "slug": "brand",
+          "type": "component",
+          "options": {
+            "componentSlug": "brand-identity"
+          }
+        },
+        {
+          "name": "Tema Terang dan Gelap",
+          "slug": "theme",
+          "type": "component",
+          "options": {
+            "componentSlug": "theme-settings"
+          }
+        },
+        {
+          "name": "Header dan Navigasi",
+          "slug": "header",
+          "type": "component",
+          "options": {
+            "componentSlug": "site-header"
+          }
+        },
+        {
+          "name": "Footer",
+          "slug": "footer",
+          "type": "component",
+          "options": {
+            "componentSlug": "site-footer"
+          }
+        },
+        {
+          "name": "Pencarian",
+          "slug": "search",
+          "type": "component",
+          "options": {
+            "componentSlug": "search-box"
+          }
+        },
+        {
+          "name": "SEO Default",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "componentSlug": "seo-settings"
+          }
+        },
+        {
+          "name": "URL Utama Situs",
+          "slug": "site_url",
+          "type": "url"
+        },
+        {
+          "name": "Pola Judul SEO (contoh %s dengan nama situs)",
+          "slug": "seo_title_template",
+          "type": "text"
+        },
+        {
+          "name": "Pengaturan Aksesibilitas",
+          "slug": "accessibility",
+          "type": "component",
+          "options": {
+            "componentSlug": "site-accessibility"
+          }
+        },
+        {
+          "name": "Pemberitahuan cookie",
+          "slug": "cookie-notice",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "cookie-notice-copy"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "homepage",
+      "name": "Beranda",
+      "description": "Konten beranda, bagian yang dapat disusun, dan metadata khusus beranda.",
+      "fields": [
+        {
+          "name": "Konten Beranda",
+          "slug": "page_sections",
+          "type": "component",
+          "options": {
+            "componentSlug": "page-sections"
+          }
+        },
+        {
+          "name": "SEO Beranda",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "componentSlug": "seo-settings"
+          }
+        }
+      ]
+    }
+  ],
+  "contentTypes": [
+    {
+      "slug": "pages",
+      "name": "Halaman",
+      "description": "Halaman statis seperti Tentang, Kontak, dan Kebijakan Privasi.",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "unique": true,
+          "required": true
+        },
+        {
+          "name": "Konten halaman",
+          "slug": "page_sections",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "page-sections"
+          }
+        },
+        {
+          "name": "Breadcrumb",
+          "slug": "breadcrumb",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "breadcrumb"
+          }
+        },
+        {
+          "name": "Menu samping",
+          "slug": "sidebar",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "sidebar-navigation"
+          }
+        },
+        {
+          "name": "SEO halaman",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "seo-settings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artikel",
+      "slug": "artikel",
+      "description": "Berita, blog, atau artikel. Tampil di /artikel dan /artikel/<slug>, di blok Post Terbaru dan Kisi Artikel (sumber koleksi).",
+      "fields": [
+        {
+          "name": "Judul",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar sampul",
+          "slug": "cover",
+          "type": "media"
+        },
+        {
+          "name": "Isi",
+          "slug": "body",
+          "type": "richText",
+          "required": true
+        },
+        {
+          "name": "Kategori",
+          "slug": "category",
+          "type": "text"
+        },
+        {
+          "name": "Artikel unggulan",
+          "slug": "featured",
+          "type": "boolean"
+        },
+        {
+          "name": "Tanggal terbit",
+          "slug": "published_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Atribusi",
+          "slug": "byline",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "article-byline"
+          }
+        },
+        {
+          "name": "Catatan editorial",
+          "slug": "notes",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "article-notes"
+          }
+        },
+        {
+          "name": "Konten terkait",
+          "slug": "related",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "related-content"
+          }
+        },
+        {
+          "name": "SEO",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "seo-settings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Produk",
+      "slug": "produk",
+      "description": "Katalog produk. Tampil di /produk dan /produk/<slug>, dan di blok Kisi Produk (sumber koleksi).",
+      "fields": [
+        {
+          "name": "Nama produk",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Foto utama",
+          "slug": "image",
+          "type": "media"
+        },
+        {
+          "name": "Harga tampilan",
+          "slug": "price_label",
+          "type": "text"
+        },
+        {
+          "name": "Label ketersediaan",
+          "slug": "availability",
+          "type": "text"
+        },
+        {
+          "name": "Produk unggulan",
+          "slug": "featured",
+          "type": "boolean"
+        },
+        {
+          "name": "Detail produk",
+          "slug": "details",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "product-details"
+          }
+        },
+        {
+          "name": "Kebijakan toko",
+          "slug": "policies",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "commerce-policy-links"
+          }
+        },
+        {
+          "name": "SEO",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "seo-settings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agenda",
+      "slug": "agenda",
+      "description": "Acara dan kegiatan. Tampil di /agenda dan /agenda/<slug>, dan di blok Bagian Agenda (sumber koleksi).",
+      "fields": [
+        {
+          "name": "Judul agenda",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar",
+          "slug": "cover",
+          "type": "media"
+        },
+        {
+          "name": "Mulai",
+          "slug": "starts_at",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "Selesai",
+          "slug": "ends_at",
+          "type": "datetime"
+        },
+        {
+          "name": "Lokasi atau kanal online",
+          "slug": "venue",
+          "type": "text"
+        },
+        {
+          "name": "Jenis acara",
+          "slug": "event_mode",
+          "type": "select",
+          "options": {
+            "choices": [
+              {
+                "label": "Luring",
+                "value": "onsite"
+              },
+              {
+                "label": "Daring",
+                "value": "online"
+              },
+              {
+                "label": "Hibrida",
+                "value": "hybrid"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Tautan acara daring",
+          "slug": "online_url",
+          "type": "url"
+        },
+        {
+          "name": "Isi",
+          "slug": "body",
+          "type": "richText"
+        },
+        {
+          "name": "Tombol registrasi",
+          "slug": "action",
+          "type": "button"
+        },
+        {
+          "name": "SEO",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "seo-settings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Layanan",
+      "slug": "layanan",
+      "description": "Layanan bisnis atau publik, dengan persyaratan dan prosedur. Tampil di /layanan dan /layanan/<slug>.",
+      "fields": [
+        {
+          "name": "Nama layanan",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "Ikon",
+          "slug": "icon",
+          "type": "icon"
+        },
+        {
+          "name": "Gambar",
+          "slug": "cover",
+          "type": "media"
+        },
+        {
+          "name": "Rincian layanan",
+          "slug": "detail",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "service-detail"
+          }
+        },
+        {
+          "name": "SEO",
+          "slug": "seo",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "seo-settings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dokumen",
+      "slug": "dokumen",
+      "description": "Arsip dokumen unduhan. Tampil di /dokumen dan di blok Pustaka Dokumen (sumber koleksi).",
+      "fields": [
+        {
+          "name": "Judul dokumen",
+          "slug": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Berkas",
+          "slug": "file",
+          "type": "file",
+          "required": true
+        },
+        {
+          "name": "Tanggal terbit",
+          "slug": "published_on",
+          "type": "date"
+        },
+        {
+          "name": "Label format atau ukuran",
+          "slug": "file_label",
+          "type": "text"
+        },
+        {
+          "name": "Kategori",
+          "slug": "category",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "Direktori",
+      "slug": "direktori",
+      "description": "Organisasi, kantor, sekolah, atau usaha. Tampil di /direktori dan di blok Direktori (sumber koleksi).",
+      "fields": [
+        {
+          "name": "Nama",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Slug",
+          "slug": "slug",
+          "type": "slug",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "Ringkasan",
+          "slug": "summary",
+          "type": "textarea"
+        },
+        {
+          "name": "Gambar",
+          "slug": "image",
+          "type": "media"
+        },
+        {
+          "name": "Kategori",
+          "slug": "category",
+          "type": "text"
+        },
+        {
+          "name": "Kontak",
+          "slug": "contact",
+          "type": "component",
+          "options": {
+            "repeatable": false,
+            "componentSlug": "contact-info"
+          }
+        },
+        {
+          "name": "Koordinat",
+          "slug": "point",
+          "type": "location"
+        },
+        {
+          "name": "Website",
+          "slug": "website",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "name": "Pesan Kontak",
+      "slug": "pesan-kontak",
+      "description": "Penampung formulir kontak (blok Formulir, form_key = pesan-kontak). Pesan masuk sebagai draf dan tidak tampil publik.",
+      "fields": [
+        {
+          "name": "Nama",
+          "slug": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Email",
+          "slug": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "Pesan",
+          "slug": "message",
+          "type": "textarea",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Pelanggan Newsletter",
+      "slug": "pelanggan-newsletter",
+      "description": "Penampung pendaftar newsletter (env SACMS_NEWSLETTER_TYPE). Pendaftar masuk sebagai draf dan tidak tampil publik.",
+      "fields": [
+        {
+          "name": "Email",
+          "slug": "email",
+          "type": "email",
+          "required": true,
+          "unique": true
+        }
+      ]
+    }
+  ]
+}
