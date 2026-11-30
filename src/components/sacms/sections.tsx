@@ -19,7 +19,7 @@ export type { ButtonLook } from "./blocks/shared"
 // and add its slug to page-sections.sections.allowedComponents (workspace and
 // sacms/schema.json).
 
-/** The 17 blocks the default model's page-sections allows. */
+/** First group of default page-section renderers. */
 const BASE_BLOCKS: Record<string, (props: BlockProps) => React.ReactNode | Promise<React.ReactNode>> = {
   "hero-section": C.HeroSection,
   "richtext-section": C.RichtextSection,
@@ -40,7 +40,7 @@ const BASE_BLOCKS: Record<string, (props: BlockProps) => React.ReactNode | Promi
   "starter-latest-posts": L.LatestPosts,
 }
 
-/** Base blocks plus the optional module (blocks/extra.ts). */
+/** Complete registry for the default page-sections repeater. */
 export const BLOCKS: Record<string, (props: BlockProps) => React.ReactNode | Promise<React.ReactNode>> = {
   ...BASE_BLOCKS,
   ...EXTRA_BLOCKS,

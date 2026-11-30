@@ -5,14 +5,7 @@ import * as F from "./forms"
 import * as L from "./collections"
 import * as O from "./organization"
 
-// Optional module: renderers for global SaCMS Components outside the default
-// model (hero carousel, team, events, map, forms…). The default model's
-// page-sections allows only the 17 blocks in sections.tsx → BASE_BLOCKS; a
-// workspace that adds one of these Components to allowedComponents gets it
-// rendered too.
-//
-// Not needed? Remove the EXTRA_BLOCKS import and spread in sections.tsx, then
-// delete this file; the base blocks keep working on their own.
+// Additional renderers in the default page-sections registry.
 
 export const EXTRA_BLOCKS: Record<string, (props: BlockProps) => React.ReactNode | Promise<React.ReactNode>> = {
   "hero-carousel": C.HeroCarousel,
