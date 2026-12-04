@@ -8,7 +8,7 @@ import { readSiteSettings, resolveSiteUrl } from "@/lib/sacms/site"
 export default async function robots(): Promise<MetadataRoute.Robots> {
   await connection()
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/account", "/login", "/register"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/dashboard", "/account", "/login", "/register"] },
     sitemap: `${resolveSiteUrl(await readSiteSettings())}/sitemap.xml`,
   }
 }

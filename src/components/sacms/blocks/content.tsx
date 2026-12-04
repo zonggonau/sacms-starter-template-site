@@ -101,12 +101,12 @@ export function TextMediaSection({ data, look }: BlockProps) {
 export function CtaBanner({ data, look }: BlockProps) {
   return (
     <section>
-      <Card className="bg-muted/40">
-        <CardHeader className="cms-block">
-          {str(data.heading) && <CardTitle><h2 className="text-2xl font-semibold tracking-tight">{str(data.heading)}</h2></CardTitle>}
-          {hasText(data.body) && <CardDescription className="text-base"><CmsText value={data.body} /></CardDescription>}
+      <Card className="items-center bg-muted/40 py-12 text-center md:py-16">
+        <CardHeader className="cms-block w-full max-w-2xl justify-items-center gap-3">
+          {str(data.heading) && <CardTitle><h2 className="text-2xl font-semibold tracking-tight text-balance md:text-4xl">{str(data.heading)}</h2></CardTitle>}
+          {hasText(data.body) && <CardDescription className="text-pretty text-base md:text-lg"><CmsText value={data.body} /></CardDescription>}
         </CardHeader>
-        <CardFooter className="flex flex-wrap gap-3">
+        <CardFooter className="flex flex-wrap justify-center gap-3">
           <Action value={data.primary_action} look={look} />
           <Action value={data.secondary_action} look={look} secondary />
         </CardFooter>

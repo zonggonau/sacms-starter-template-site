@@ -36,7 +36,7 @@ working in this repo.
   - Register new slugs in `src/lib/config.ts`, fetch via `getSingle()` in `src/lib/sacms/content.ts`, and render under `src/app/(site)/`.
 
 ### 3. Additional Inviolable Rules
-- **Website frontend only:** Next.js 16 App Router + SaCMS backend. No database, no ORM, no admin panel, no custom content API.
+- **Website frontend only:** Next.js 16 App Router + SaCMS backend. No database, no ORM, no custom content API. The `/dashboard` member panel does CRUD on collection entries only, through the SaCMS API; Single Types, Components and the schema are edited in SaCMS.
 - **Content rendering:** `richText` MUST use `<RichText>` (sanitized HTML), `markdown` MUST use `<Markdown>`, and short text/textarea MUST use `<CmsText>`.
 - **No sample content in code:** Empty fields render empty. Missing models render `<EmptyState>`. UI text in Indonesian; code comments in English.
 - **Done definition:** `npm run typecheck`, `npm test` and `npm run build` MUST all pass before marking any task complete.

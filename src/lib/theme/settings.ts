@@ -60,11 +60,11 @@ const SIZE = ["sm", "md", "lg"] as const
 type Size = (typeof SIZE)[number]
 
 // Heading sizes per scale, in rem (they follow base_font_size). "md" matches
-// the classes the section renderers use today (h1 text-4xl, h2 text-2xl).
+// the classes the section renderers use today (h1 text-4xl, h2 md:text-3xl).
 const HEADING_SCALE: Record<Size, [string, string, string]> = {
   sm: ["1.875rem", "1.25rem", "1rem"],
-  md: ["2.25rem", "1.5rem", "1.125rem"],
-  lg: ["3rem", "1.875rem", "1.25rem"],
+  md: ["2.25rem", "1.875rem", "1.125rem"],
+  lg: ["3rem", "2.25rem", "1.25rem"],
 }
 const TEXT_SIZE: Record<Size, string> = { sm: "0.875rem", md: "1rem", lg: "1.125rem" }
 const TITLE_SIZE: Record<Size, string> = { sm: "1rem", md: "1.125rem", lg: "1.25rem" }
