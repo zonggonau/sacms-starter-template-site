@@ -4,7 +4,7 @@
    same rule as the tokens below: data-theme="dark", or a dark device when the
    site is not forced light. */
 @custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
+  &:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
@@ -68,8 +68,10 @@
    light with data-theme="light"), or always with data-theme="dark". The
    theme is the visitor's choice (ThemeToggle, "theme" cookie) or else
    site-settings → default-color-mode, see app/layout.tsx. The two blocks
-   must stay identical. */
-:root[data-theme="dark"] {
+   must stay identical. `.dark` is an alias for shadcn snippets and tools
+   that expect it; the site itself sets data-theme. */
+:root[data-theme="dark"],
+.dark {
   color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);

@@ -151,10 +151,10 @@ export function SectionHeading({ value, as = "h2", className }: { value: unknown
   if (!str(h.heading) && !hasText(h.description)) return null
   const H = as
   return (
-    <div className={cn("cms-block flex max-w-3xl flex-col gap-2", className)}>
-      {str(h.eyebrow) && <p className="text-sm font-medium text-primary">{str(h.eyebrow)}</p>}
-      {str(h.heading) && <H className="text-2xl font-semibold tracking-tight text-balance">{str(h.heading)}</H>}
-      {hasText(h.description) && <p className="text-muted-foreground"><CmsText value={h.description} /></p>}
+    <div className={cn("cms-block flex max-w-3xl flex-col gap-3", className)}>
+      {str(h.eyebrow) && <p className="text-xs font-semibold uppercase tracking-wider text-primary">{str(h.eyebrow)}</p>}
+      {str(h.heading) && <H className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{str(h.heading)}</H>}
+      {hasText(h.description) && <p className="text-pretty text-muted-foreground md:text-lg"><CmsText value={h.description} /></p>}
     </div>
   )
 }
@@ -162,7 +162,7 @@ export function SectionHeading({ value, as = "h2", className }: { value: unknown
 /** A plain heading text field, styled like SectionHeading. */
 export function Title({ text, className }: { text: unknown; className?: string }) {
   if (!str(text)) return null
-  return <h2 className={cn("text-2xl font-semibold tracking-tight text-balance", className)}>{str(text)}</h2>
+  return <h2 className={cn("text-2xl font-semibold tracking-tight text-balance md:text-3xl", className)}>{str(text)}</h2>
 }
 
 const DESKTOP: Record<string, string> = { "1": "md:grid-cols-1", "2": "md:grid-cols-2", "3": "md:grid-cols-3", "4": "md:grid-cols-4" }

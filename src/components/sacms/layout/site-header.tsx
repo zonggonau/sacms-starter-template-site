@@ -141,7 +141,7 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, sign
   )
   const memberLink = (
     <Button asChild variant="ghost" size="sm">
-      {signedIn ? <NavLink href="/account">Akun</NavLink> : <NavLink href="/login">Masuk</NavLink>}
+      {signedIn ? <NavLink href="/dashboard">Dasbor</NavLink> : <NavLink href="/login">Masuk</NavLink>}
     </Button>
   )
   const desktopNav = menu.length > 0 && (

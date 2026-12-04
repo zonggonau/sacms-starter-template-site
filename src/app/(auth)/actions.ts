@@ -82,7 +82,7 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
     return { status: "error", message: toErrorMessage(err), values }
   }
 
-  redirect("/account")
+  redirect("/dashboard")
 }
 
 export async function logout(): Promise<void> {

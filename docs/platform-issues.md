@@ -62,3 +62,21 @@ Field bertipe `textarea` kadang tersimpan sebagai HTML dari editor
 sebagai teks multi-baris. Frontend yang mengikuti kontrak menampilkan tag
 mentah. Starter menanganinya dengan `<CmsText>`, tetapi kontraknya perlu
 diperjelas: textarea selalu teks biasa, atau boleh HTML.
+
+## 6. `status=ALL` tercantum di OpenAPI tetapi ditolak server
+
+`openapi.json` workspace mencantumkan `ALL` di enum `status` untuk
+`GET /content/<slug>`, tetapi server menjawab
+`400 {"error":"Invalid content status"}` (begitu juga `all`, `ANY`, dan
+`DRAFT,PUBLISHED`). Hanya satu status per permintaan yang berfungsi. Dasbor
+menghitung PUBLISHED dan DRAFT terpisah dan menyaring salah satunya
+(`lib/sacms/collections.ts`). Usulan: dukung `ALL` di server, atau hapus dari
+spesifikasi.
+
+## 7. Token dari `sync_dev_env` tidak bisa menghapus
+
+API key workspace demo bisa membuat dan mengubah entri, tetapi
+`DELETE /content/<slug>/<id>` menjawab
+`403 {"error":"API token lacks \"delete\" permission for \"delete\""}`.
+Hapus di dasbor butuh `SACMS_ADMIN_TOKEN` dengan izin delete. Usulan: sebutkan
+izin token di keluaran `sync_dev_env`.

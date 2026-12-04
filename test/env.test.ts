@@ -11,7 +11,14 @@ test("SaCMS deploy names are accepted", () => {
     assert.equal(r.env.tenant, "demo")
     assert.equal(r.env.token, "k")
     assert.equal(r.env.formToken, "k")
+    assert.equal(r.env.adminToken, "k")
   }
+})
+
+test("SACMS_ADMIN_TOKEN wins for dashboard writes", () => {
+  const r = readEnv({ SACMS_BASE_URL: "https://a.test", SACMS_TENANT: "t", SACMS_API_KEY: "read", SACMS_ADMIN_TOKEN: "write" } as NodeJS.ProcessEnv)
+  assert.equal(r.ok && r.env.token, "read")
+  assert.equal(r.ok && r.env.adminToken, "write")
 })
 
 test("starter names win, empty values count as missing", () => {

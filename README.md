@@ -30,8 +30,8 @@ operasi yang sesuai dengan target, buka [panduan tool MCP](#memilih-tool-mcp).
 | Backend | **SaCMS** (headless CMS). Semua data dibaca dari API publik SaCMS. |
 | Database | **Tidak ada.** Jangan menambah database, ORM (Prisma, Drizzle), atau penyimpanan sendiri. |
 | API sendiri | Hanya `src/app/api/revalidate` (webhook cache, opsional). Jangan membuat REST/GraphQL API baru untuk data konten. |
-| Admin panel | **Tidak ada di aplikasi ini.** Konten diatur di **dashboard SaCMS (CMS Studio)**. Jangan membuat halaman `/admin`, dashboard, atau editor konten di dalam situs. |
-| Login | Hanya untuk **member situs** (pengunjung yang mendaftar), lewat SaCMS Members: `/register`, `/login`, `/account`. Ini bukan login admin. |
+| Panel admin | `/dashboard`: panel untuk member yang login (shadcn Sidebar). Isinya hanya **koleksi** (Content Type): setiap koleksi di workspace terbaca otomatis dari `openapi.json` dan tampil di sidebar, lengkap dengan **CRUD entri** (tambah, edit, hapus, draf/terbit) untuk member yang diizinkan lewat `SACMS_ADMIN_EMAILS` / `SACMS_ADMIN_ROLES`. Single Type dan Component tidak ditampilkan; strukturnya tetap diatur di CMS Studio. Single Type, Component, dan skema tetap diatur di CMS Studio. |
+| Login | Lewat **SaCMS Members**: `/register`, `/login`. Setelah login, member masuk ke `/dashboard` (alamat lama `/account` dialihkan ke `/dashboard/akun`). Bukan login admin SaCMS. |
 | Formulir | Kontak dan newsletter disimpan sebagai entri **draf** di workspace SaCMS, lewat Server Action. Tidak ada email server atau database. |
 | Bahasa UI | **Bahasa Indonesia.** Komentar kode dalam bahasa Inggris. |
 | Stack | Next.js 16.4 (App Router), React 19.3, TypeScript strict, Tailwind CSS v4, shadcn/ui (new-york, 61 komponen terpasang), `@sacms/sdk` 2.0, zod, lucide-react. |
@@ -124,7 +124,7 @@ Aturan warna dan gaya:
 - Menulis data contoh atau placeholder di kode, misalnya teks "Lorem ipsum",
   produk dummy, atau `fallback.json`. Data contoh hanya diisi di workspace demo
   SaCMS.
-- Membuat database, ORM, admin panel, atau API konten sendiri.
+- Membuat database, ORM, atau API konten sendiri. Panel `/dashboard` menulis hanya lewat API SaCMS, dan hanya untuk entri koleksi.
 - Memberi token awalan `NEXT_PUBLIC_`.
 - Menambah `app/loading.tsx` di root (merusak 404 dan redirect).
 - Memakai Cache Components / `"use cache"`. Cache hanya lewat modul env
@@ -406,7 +406,8 @@ src/
 │  │  ├─ page.tsx          Beranda
 │  │  ├─ [collection]/     /<type>, /<type>/<slug>, dan halaman statis /<slug>
 │  │  ├─ cari/             Hasil pencarian
-│  │  └─ account/          /account (member)
+│  │  └─ account/          /account → dialihkan ke /dashboard/akun
+│  ├─ (dashboard)/         Panel member: /dashboard, /dashboard/koleksi/<slug>, /dashboard/akun
 │  ├─ (auth)/              Layout tanpa header dan footer: /login, /register
 │  ├─ _actions/            Server Action formulir (folder privat, bukan rute)
 │  ├─ api/revalidate/      Webhook SaCMS (satu-satunya API)
@@ -415,6 +416,7 @@ src/
 ├─ components/
 │  ├─ ui/                  shadcn/ui (diubah hanya lewat CLI shadcn)
 │  ├─ site/                NavLink, ThemeToggle, tampilan 404 dan error
+│  ├─ dashboard/           Sidebar, header (breadcrumb, menu profil) dan helper panel /dashboard
 │  ├─ forms/               Perangkat form umum
 │  └─ sacms/               Perender data SaCMS
 │     ├─ blocks/           Blok halaman (content, organization, collections, forms, detail, extra)
@@ -428,7 +430,7 @@ src/
 │  └─ env, config, route, sanitize, utils, validation, form-state, cookie-names
 ├─ hooks/
 ├─ instrumentation.ts      Log error server
-└─ proxy.ts                Refresh token dan proteksi /account
+└─ proxy.ts                Refresh token dan proteksi /dashboard, /account
 sacms/schema.json          Skema template workspace (struktur saja)
 test/                      Tes unit (node --test)
 docs/                      Memo keputusan dan catatan isu platform

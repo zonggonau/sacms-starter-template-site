@@ -80,7 +80,7 @@ export function Newsletter({ value, id, compact = false }: { value: unknown; id:
   return (
     <Card className="bg-muted/40">
       <CardHeader>
-        {str(n.heading) && <CardTitle><h2 className="text-2xl font-semibold tracking-tight">{str(n.heading)}</h2></CardTitle>}
+        {str(n.heading) && <CardTitle><h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{str(n.heading)}</h2></CardTitle>}
         {hasText(n.description) && <CardDescription className="text-base"><CmsText value={n.description} /></CardDescription>}
       </CardHeader>
       <CardContent className="max-w-xl">{form}</CardContent>

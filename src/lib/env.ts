@@ -14,6 +14,9 @@ export interface SacmsEnv {
   /** Token that may create entries, for form submissions. Falls back to the
    * read token, which works when that token has write permission. */
   formToken: string | undefined
+  /** Token for the dashboard's create/update/delete. Falls back to the read
+   * token, which works when that token has write permission. */
+  adminToken: string | undefined
 }
 
 export type EnvResult =
@@ -55,6 +58,7 @@ export function readEnv(source: NodeJS.ProcessEnv = process.env): EnvResult {
       tenant,
       token: first(source, ["SACMS_API_TOKEN", "SACMS_API_KEY"]) || undefined,
       formToken: first(source, ["SACMS_FORM_TOKEN", "SACMS_API_TOKEN", "SACMS_API_KEY"]) || undefined,
+      adminToken: first(source, ["SACMS_ADMIN_TOKEN", "SACMS_API_TOKEN", "SACMS_API_KEY"]) || undefined,
     },
   }
 }

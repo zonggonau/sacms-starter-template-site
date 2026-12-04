@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { ACCESS_COOKIE, REFRESH_COOKIE, clearSessionCookies, createAuthClient, writeSessionCookies } from "@/lib/auth/shared"
 
-// Runs before /account (and any page you add to the matcher). Two jobs only:
+// Runs before /dashboard and /account (and any page you add to the matcher). Two jobs only:
 //  1. Send visitors without a session to /login.
 //  2. Swap an expired access token for a new one, using the refresh token.
 // It is an optimistic check: pages still verify the session on the server
@@ -39,5 +39,5 @@ function toLogin(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*"],
+  matcher: ["/dashboard/:path*", "/account/:path*"],
 }

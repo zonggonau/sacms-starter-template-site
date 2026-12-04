@@ -8,9 +8,9 @@ The base is exactly four parts (decision memo: `docs/memos/sistem-dasar-sacms.md
 1. Automatic connection via the env SaCMS injects on deploy.
 2. Theme and identity from the `site-settings` Single Type.
 3. `homepage` renderer (`page-sections` + `seo-settings`).
-4. Member auth (register, login, logout, account) via SaCMS Members.
+4. Member auth (register, login, logout) via SaCMS Members, landing on the `/dashboard` member panel.
 
-The admin editor is **not** base; its full version lives in commit `15cd806`. Tag cache and
+A content editor is **not** base (the old one was removed with the git history); `/dashboard` only reads. Tag cache and
 webhook revalidation exist only as an opt-in module (`SACMS_CACHE=1`, `lib/sacms/cache.ts`,
 `app/api/revalidate`); with it off, every read is `no-store`.
 
@@ -28,7 +28,8 @@ For rendering, run `next start` against SaCMS (or a small mock of `/api/public/<
 - `src/lib/config.ts` — Single Type slugs.
 - `src/lib/env.ts` — all env reading. Accepts both starter names and the names SaCMS injects on deploy (`NEXT_PUBLIC_SACMS_API_URL`, `NEXT_PUBLIC_SACMS_TENANT`, `SACMS_API_KEY`).
 - `src/lib/sacms/content.ts` — reads (`getSingle`), return `ok | empty | error`. Fetch options come from `readOptions()` in `src/lib/sacms/cache.ts`: `no-store` by default, tag `sacms` when `SACMS_CACHE=1`.
-- `src/lib/auth/session.ts`, `src/lib/auth/shared.ts`, `src/proxy.ts` — member sessions (httpOnly cookies) and token refresh.
+- `src/lib/auth/session.ts`, `src/lib/auth/shared.ts`, `src/proxy.ts` — member sessions (httpOnly cookies) and token refresh. `proxy.ts` guards `/dashboard/*` and `/account/*`; `safeNextPath()` falls back to `/dashboard`.
+- `src/app/(dashboard)/`, `src/components/dashboard/` — member panel after login (layout modelled on the shadcnstudio admincn template: shadcn Sidebar, sticky header with breadcrumb + theme + profile menu, `max-w-[90rem]` content, footer). It shows **collections only** (no Single Types, no Components): `src/lib/sacms/collections.ts` finds every Content Type at runtime from the workspace's `openapi.json` (`/content/<slug>` paths; `<Type>Input` schema = writable fields) and counts entries, so a new collection appears in the sidebar with no code or env change. Pages: `/dashboard` (collection cards + totals, empty state when the workspace has none), `/dashboard/koleksi/<slug>` (entries newest first, filter `?status=`, paginated with `?p=`; unknown slug → 404), `/dashboard/koleksi/<slug>/baru`, `/dashboard/koleksi/<slug>/<id>` (edit + delete), `/dashboard/akun`. CRUD: `src/app/(dashboard)/actions.ts` (`createEntry`, `updateEntry`, `deleteEntry`) builds forms from the collection's OpenAPI input schema (`collectionFields()`, `components/dashboard/entry-form.tsx`); every action re-checks `requireMember` + `canManage()` (`lib/auth/admin.ts`: `SACMS_ADMIN_EMAILS`, `SACMS_ADMIN_ROLES` default `admin`; in development with both unset every member may manage, never in production) and writes with `getSacmsAdmin()` (`SACMS_ADMIN_TOKEN`, else the read token). Managers switch between PUBLISHED and DRAFT (the API takes one status per request; `status=ALL` from openapi.json is rejected with 400), others only see PUBLISHED. Update sends untouched input fields back unchanged. The token from `sync_dev_env` can create and update but has no `delete` permission (403 "API token lacks delete permission"). No fake data. `/account` permanently redirects to `/dashboard/akun`. New dashboard routes need `npx next typegen` (or a dev/build run) before typecheck sees them in `typedRoutes`.
 - `src/components/sacms/sections.tsx` — homepage renderer: `BLOCKS` maps each `__component` to a renderer: `BASE_BLOCKS` and `EXTRA_BLOCKS` together cover the default block list; `Shell` applies `section-settings` (enabled, anchor_id, surface, width, spacing).
 - `src/components/sacms/blocks/` — one renderer per global SaCMS Component (`shared.tsx` helpers, `content.tsx`, `organization.tsx`, `collections.tsx`). Built only from shadcn + theme tokens.
 - `src/lib/sacms/feed.ts` — `collection-feed` reader for list blocks (`manual | ok | empty | error`), plus search/filters/pagination (`filterManual` for hand-picked items). URL params are per block: `b<i>-q`, `b<i>-p`, `b<i>-f-<field>`.
