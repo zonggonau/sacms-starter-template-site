@@ -42,3 +42,9 @@ test("modules(): slugs and paths are validated", async () => {
   assert.equal(m.postsPath, null)
   assert.equal(m.newsletterType, "pelanggan-newsletter")
 })
+
+test("authEnabled(): only a real true switches auth on", async () => {
+  const { authEnabled } = await import("../src/lib/config.ts")
+  assert.equal(authEnabled({ enable_auth: true }), true)
+  for (const settings of [{}, { enable_auth: false }, { enable_auth: "true" }, { enable_auth: null }]) assert.equal(authEnabled(settings), false)
+})

@@ -4,11 +4,13 @@ import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/site/theme-toggle"
 import { readSiteSettings, siteIdentity, siteLabels } from "@/lib/sacms/site"
 import { themeMode } from "@/lib/theme/mode"
+import { requireAuthFeature } from "@/lib/auth/feature"
 
 // Layout for /login and /register: no site header or footer, just the brand,
 // a way back, the theme toggle, and the form centered on the page. The root
 // layout still supplies the theme, fonts and cookie notice.
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+  await requireAuthFeature()
   const settings = await readSiteSettings()
   const identity = siteIdentity(settings)
   const brand = identity.name

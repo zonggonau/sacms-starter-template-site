@@ -31,7 +31,7 @@ operasi yang sesuai dengan target, buka [panduan tool MCP](#memilih-tool-mcp).
 | Database | **Tidak ada.** Jangan menambah database, ORM (Prisma, Drizzle), atau penyimpanan sendiri. |
 | API sendiri | Hanya `src/app/api/revalidate` (webhook cache, opsional). Jangan membuat REST/GraphQL API baru untuk data konten. |
 | Panel admin | `/dashboard`: panel untuk member yang login (shadcn Sidebar). Isinya hanya **koleksi** (Content Type): setiap koleksi di workspace terbaca otomatis dari `openapi.json` dan tampil di sidebar, lengkap dengan **CRUD entri** (tambah, edit, hapus, draf/terbit) untuk member yang diizinkan lewat `SACMS_ADMIN_EMAILS` / `SACMS_ADMIN_ROLES`. Single Type dan Component tidak ditampilkan; strukturnya tetap diatur di CMS Studio. Single Type, Component, dan skema tetap diatur di CMS Studio. |
-| Login | Lewat **SaCMS Members**: `/register`, `/login`. Setelah login, member masuk ke `/dashboard` (alamat lama `/account` dialihkan ke `/dashboard/akun`). Bukan login admin SaCMS. |
+| Login | **Mati secara bawaan.** Nyalakan di Site Settings → "Aktifkan Login dan Dashboard" (`enable_auth`); selama mati, menu Masuk hilang dan rute auth serta `/dashboard` memberi 404. Lewat **SaCMS Members**: `/register`, `/login`. Setelah login, member masuk ke `/dashboard` (alamat lama `/account` dialihkan ke `/dashboard/akun`). Bukan login admin SaCMS. |
 | Formulir | Kontak dan newsletter disimpan sebagai entri **draf** di workspace SaCMS, lewat Server Action. Tidak ada email server atau database. |
 | Bahasa UI | **Bahasa Indonesia.** Komentar kode dalam bahasa Inggris. |
 | Stack | Next.js 16.4 (App Router), React 19.3, TypeScript strict, Tailwind CSS v4, shadcn/ui (new-york, 61 komponen terpasang), `@sacms/sdk` 2.0, zod, lucide-react. |

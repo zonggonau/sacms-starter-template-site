@@ -6,6 +6,7 @@ import { z } from "zod"
 import { SaCMSError } from "@sacms/sdk"
 import { REFRESH_COOKIE, clearSessionCookies, createAuthClient, safeNextPath, writeSessionCookies } from "@/lib/auth/shared"
 import { toErrorMessage } from "@/lib/sacms/content"
+import { isAuthEnabled } from "@/lib/auth/feature"
 import { formValues, type FormState } from "@/lib/form-state"
 import { fieldErrorsOf } from "@/lib/validation"
 import { toRoute } from "@/lib/route"
@@ -15,12 +16,16 @@ const NOT_CONFIGURED = {
   message: "Konfigurasi SaCMS belum lengkap: isi SACMS_BASE_URL dan SACMS_TENANT (lihat .env.example).",
 }
 
+// A Server Action is a public endpoint: hiding the pages is not enough.
+const AUTH_OFF = { status: "error" as const, message: "Login tidak diaktifkan di situs ini." }
+
 const loginSchema = z.object({
   email: z.email("Masukkan alamat email yang valid."),
   password: z.string().min(1, "Masukkan kata sandi."),
 })
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!(await isAuthEnabled())) return AUTH_OFF
   // Never send the password back to the browser.
   const values = formValues(formData, ["email", "next"])
   const parsed = loginSchema.safeParse(Object.fromEntries(formData))
@@ -58,6 +63,7 @@ const registerSchema = z
   })
 
 export async function register(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!(await isAuthEnabled())) return AUTH_OFF
   const values = formValues(formData, ["name", "email"])
   const parsed = registerSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) {

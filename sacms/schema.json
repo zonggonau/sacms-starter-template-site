@@ -1,6 +1,6 @@
 {
   "$comment": "Muatan skema template: model default SaCMS (Single Type site-settings dan homepage) ditambah semua Global Component katalog SaCMS (118 Component). page-sections mengizinkan semua blok yang dirender components/sacms/sections.tsx. Urutan components = urutan pembuatan (dependensi lebih dulu). Tidak ada isi konten di sini.",
-  "version": 14,
+  "version": 15,
   "components": [
     {
       "slug": "brand-identity",
@@ -5916,6 +5916,7 @@
       "name": "Pengaturan Situs",
       "description": "Identitas, tema, navigasi, footer, pencarian, dan metadata default situs.",
       "fields": [
+        { "name": "Aktifkan Login dan Dashboard", "slug": "enable_auth", "type": "boolean" },
         {
           "name": "Identitas dan Logo",
           "slug": "brand",

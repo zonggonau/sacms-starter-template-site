@@ -17,8 +17,8 @@ import type { SiteIdentity } from "@/lib/sacms/site"
 import { toRoute } from "@/lib/route"
 
 // site-settings → header (site-header). Every field is optional: with an
-// empty header the site shows the brand, the member link (Masuk / Akun) and
-// the theme switcher, which are part of the base system.
+// empty header the site shows the brand and the theme switcher, plus the
+// member link (Masuk / Dasbor) when site-settings → enable_auth is on.
 
 
 function menuLinks(value: unknown): MenuLink[] {
@@ -89,7 +89,7 @@ export function AnnouncementBar({ value, dismissedKey }: { value: unknown; dismi
   )
 }
 
-export function SiteHeader({ header, identity, search = {}, languages = {}, signedIn, mode, look = NO_LOOK, labels, dismissedKey }: {
+export function SiteHeader({ header, identity, search = {}, languages = {}, showAuth = false, signedIn, mode, look = NO_LOOK, labels, dismissedKey }: {
   header: Data
   /** site-settings → brand (brand-identity), see lib/sacms/site.ts. */
   identity: SiteIdentity
@@ -97,6 +97,8 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, sign
   search?: Data
   /** site-settings → language_switcher; shown when it has options. */
   languages?: Data
+  /** site-settings → enable_auth: show the member link. */
+  showAuth?: boolean
   signedIn: boolean
   mode: ColorMode
   look?: ButtonLook
@@ -139,7 +141,7 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, sign
       {!logo && !brand && "Beranda"}
     </Link>
   )
-  const memberLink = (
+  const memberLink = showAuth && (
     <Button asChild variant="ghost" size="sm">
       {signedIn ? <NavLink href="/dashboard">Dasbor</NavLink> : <NavLink href="/login">Masuk</NavLink>}
     </Button>

@@ -8,6 +8,7 @@ import { readSiteSettings, siteIdentity, siteLabels } from "@/lib/sacms/site"
 import { themeMode } from "@/lib/theme/mode"
 import { themeCss } from "@/lib/theme/settings"
 import { hasSessionCookie } from "@/lib/auth/session"
+import { authEnabled } from "@/lib/config"
 
 // Layout for the public site and the member area: header, content, footer,
 // all from site-settings. Login and register use (auth)/layout.tsx instead.
@@ -24,6 +25,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         identity={identity}
         search={obj(settings.search)}
         languages={obj(settings.language_switcher)}
+        showAuth={authEnabled(settings)}
         signedIn={signedIn}
         mode={await themeMode(settings)}
         look={themeCss(settings).button}

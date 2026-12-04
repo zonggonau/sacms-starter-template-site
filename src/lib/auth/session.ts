@@ -3,6 +3,7 @@ import { cache } from "react"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { SaCMSError, type MemberUser } from "@sacms/sdk"
+import { requireAuthFeature } from "@/lib/auth/feature"
 import { ACCESS_COOKIE, REFRESH_COOKIE, createAuthClient } from "@/lib/auth/shared"
 
 export type MemberState =
@@ -42,6 +43,7 @@ export async function hasSessionCookie(): Promise<boolean> {
 
 /** Use in pages and actions that need a signed-in member. */
 export async function requireMember(nextPath: string): Promise<MemberUser> {
+  await requireAuthFeature()
   const state = await getMember()
   if (state.status === "error") throw new Error(state.message)
   if (state.status === "signed-out") redirect(`/login?next=${encodeURIComponent(nextPath)}`)

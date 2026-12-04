@@ -44,3 +44,11 @@ export function modules() {
     newsletterType: slugEnv("SACMS_NEWSLETTER_TYPE"),
   }
 }
+
+/**
+ * site-settings → enable_auth: the switch for member login and the dashboard.
+ * Only a real `true` turns it on; unset or unreadable settings keep it off.
+ */
+export function authEnabled(settings: Record<string, unknown>): boolean {
+  return settings.enable_auth === true
+}

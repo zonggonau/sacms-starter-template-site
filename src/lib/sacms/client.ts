@@ -31,18 +31,6 @@ export function getSacmsWriter(): SacmsSetup {
   return (writer = { ok: true, client: build(result.env, result.env.formToken), env: result.env })
 }
 
-let admin: SacmsSetup | undefined
-
-/** Client for the dashboard's create/update/delete. Uses SACMS_ADMIN_TOKEN,
- * else the read token. Call it only after canManage() allowed the member. */
-export function getSacmsAdmin(): SacmsSetup {
-  if (admin) return admin
-  const result = readEnv()
-  if (!result.ok) return (admin = { ok: false, missing: result.missing })
-  if (!result.env.adminToken) return (admin = { ok: false, missing: ["SACMS_ADMIN_TOKEN"] })
-  return (admin = { ok: true, client: build(result.env, result.env.adminToken), env: result.env })
-}
-
 /** Read client for public pages. Uses SACMS_API_TOKEN when it is set. */
 export function getSacms(): SacmsSetup {
   if (reader) return reader
