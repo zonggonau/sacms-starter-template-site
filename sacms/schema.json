@@ -3192,7 +3192,7 @@
       "slug": "article-notes",
       "name": "Catatan Editorial Artikel",
       "category": null,
-      "description": "Sumber rujukan, catatan koreksi, dan informasi tambahan di akhir artikel.",
+      "description": "Sumber rujukan, catatan koreksi, dan informasi tambahan di akhir artikel. Untuk Content Type artikel atau berita: pasang sebagai field Component tunggal (mis. slug notes); tampil di akhir halaman detail.",
       "fields": [
         {
           "name": "Daftar sumber",
@@ -3249,7 +3249,7 @@
       "slug": "language-switcher",
       "name": "Pemilih Bahasa",
       "category": null,
-      "description": "Daftar versi bahasa yang dapat ditampilkan jika website memiliki rute terjemahan.",
+      "description": "Daftar versi bahasa yang dapat ditampilkan jika website memiliki rute terjemahan. Untuk site-settings: tambahkan field Component tunggal dengan slug language_switcher bila situs punya versi bahasa lain; header starter menampilkannya.",
       "fields": [
         {
           "name": "Label kontrol",
@@ -3555,7 +3555,7 @@
       "slug": "sidebar-navigation",
       "name": "Navigasi Sidebar",
       "category": null,
-      "description": "Menu samping untuk dokumentasi, layanan publik, atau bagian akun.",
+      "description": "Menu samping untuk dokumentasi, layanan publik, atau bagian akun. Untuk Content Type pages: pasang sebagai field Component tunggal dengan slug sidebar; halaman tampil dengan menu samping bila menu terisi.",
       "fields": [
         {
           "name": "Judul sidebar",
@@ -3601,7 +3601,7 @@
       "slug": "breadcrumb",
       "name": "Breadcrumb",
       "category": null,
-      "description": "Urutan tautan induk dan label halaman saat ini untuk konteks navigasi.",
+      "description": "Urutan tautan induk dan label halaman saat ini untuk konteks navigasi. Untuk Content Type pages: pasang sebagai field Component tunggal dengan slug breadcrumb; juga dikenali di halaman detail koleksi lain.",
       "fields": [
         {
           "name": "Halaman induk",
@@ -4807,7 +4807,7 @@
       "slug": "article-byline",
       "name": "Atribusi Artikel",
       "category": null,
-      "description": "Atribusi editorial yang dapat memuat penulis, editor, serta tanggal terbit dan pembaruan.",
+      "description": "Atribusi editorial yang dapat memuat penulis, editor, serta tanggal terbit dan pembaruan. Untuk Content Type artikel atau berita: pasang sebagai field Component tunggal (mis. slug byline); halaman detail starter merendernya otomatis.",
       "fields": [
         {
           "name": "Penulis",
@@ -4993,7 +4993,7 @@
       "slug": "product-details",
       "name": "Detail Konten Produk",
       "category": null,
-      "description": "Konten detail yang dapat dipasang pada collection Produk, termasuk gambar, spesifikasi, dan kebijakan.",
+      "description": "Konten detail yang dapat dipasang pada collection Produk, termasuk gambar, spesifikasi, dan kebijakan. Untuk Content Type produk: pasang sebagai field Component tunggal (mis. slug details); halaman detail starter merendernya otomatis.",
       "fields": [
         {
           "name": "Ringkasan",
@@ -5043,7 +5043,7 @@
       "slug": "commerce-policy-links",
       "name": "Tautan Kebijakan Toko",
       "category": null,
-      "description": "Tautan pengiriman, pengembalian, pembayaran, dan bantuan pelanggan untuk etalase.",
+      "description": "Tautan pengiriman, pengembalian, pembayaran, dan bantuan pelanggan untuk etalase. Untuk Content Type produk: pasang sebagai field Component tunggal (mis. slug policies) di samping product-details.",
       "fields": [
         {
           "name": "Kebijakan pengiriman",
@@ -5193,7 +5193,7 @@
       "slug": "service-detail",
       "name": "Rincian Layanan",
       "category": null,
-      "description": "Syarat, prosedur, waktu penyelesaian, biaya, kontak, dan tindakan pengajuan.",
+      "description": "Syarat, prosedur, waktu penyelesaian, biaya, kontak, dan tindakan pengajuan. Untuk Content Type layanan: pasang sebagai field Component tunggal (mis. slug service); halaman detail starter merendernya otomatis.",
       "fields": [
         {
           "name": "Ringkasan layanan",
