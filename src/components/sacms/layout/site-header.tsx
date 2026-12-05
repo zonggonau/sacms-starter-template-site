@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -10,7 +11,8 @@ import type { ColorMode } from "@/lib/theme/brand"
 import { Action, CmsIcon, NO_LOOK, NewTabHint, paddingStyle, list, num, obj, safeHref, str, type ButtonLook, type Data } from "@/components/sacms/blocks/shared"
 import { ANNOUNCEMENT_COOKIE } from "@/lib/cookie-names"
 import { Dismissible } from "./dismiss"
-import { MobileMenu, type MenuLink } from "./mobile-menu"
+import { MobileMenu } from "./mobile-menu"
+import { buildMenu, type MenuLink } from "@/lib/menu-tree"
 import { HeaderSearch } from "./header-search"
 import { LanguageSwitcher } from "@/components/sacms/blocks/detail"
 import type { SiteIdentity } from "@/lib/sacms/site"
@@ -20,36 +22,6 @@ import { toRoute } from "@/lib/route"
 // empty header the site shows the brand and the theme switcher, plus the
 // member link (Masuk / Dasbor) when site-settings → enable_auth is on.
 
-
-function menuLinks(value: unknown): MenuLink[] {
-  return list(value)
-    .filter((m) => str(m.label))
-    .map((m) => ({
-      label: str(m.label),
-      href: safeHref(m.href),
-      newTab: m.new_tab === true,
-      icon: str(m.icon),
-      children: list(m.children)
-        .filter((c) => safeHref(c.href) && str(c.label))
-        .map((c) => ({ label: str(c.label), href: safeHref(c.href)!, newTab: c.new_tab === true })),
-    }))
-}
-
-/** site-header → mega_menu (mega-menu-group): each group is a dropdown with
- * its heading as the trigger, shown after the main menu. */
-function megaMenuLinks(value: unknown): MenuLink[] {
-  return list(value)
-    .filter((g) => str(g.heading))
-    .map((g) => ({
-      label: str(g.heading),
-      href: null,
-      newTab: false,
-      children: list(g.links)
-        .filter((c) => safeHref(c.href) && str(c.label))
-        .map((c) => ({ label: str(c.label), href: safeHref(c.href)!, newTab: c.new_tab === true })),
-    }))
-    .filter((g) => g.children.length > 0)
-}
 
 /** Short stable key for an announcement, so dismissing one does not hide the next. */
 function announcementKey(a: Data): string {
@@ -105,9 +77,8 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
   labels: { primaryNav: string; themeSwitcher: string; newTab: string }
   dismissedKey?: string
 }) {
-  const mega = megaMenuLinks(header.mega_menu)
-  const menu = [...menuLinks(header.menu), ...mega]
-  const mobile = list(header.mobile_menu).length > 0 ? [...menuLinks(header.mobile_menu), ...mega] : menu
+  const menu = buildMenu(header.menu, header.mega_menu, safeHref)
+  const mobile = list(header.mobile_menu).length > 0 ? buildMenu(header.mobile_menu, header.mega_menu, safeHref) : menu
   const centered = header.layout === "centered"
   const sticky = header.sticky === true
   const transparent = header.surface === "transparent"
@@ -127,18 +98,26 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
     ...(identity.logoWidth ? { "--logo-w": `${identity.logoWidth}px` } : {}),
   } as React.CSSProperties
   const logoClass = cn(
-    "h-auto max-h-12",
-    identity.mobileLogoWidth || identity.logoWidth ? "w-[var(--logo-w-mobile,var(--logo-w))] md:w-[var(--logo-w,var(--logo-w-mobile))]" : "h-7 w-auto",
+    "h-auto max-h-11 shrink-0 md:max-h-12",
+    identity.mobileLogoWidth || identity.logoWidth ? "w-[var(--logo-w-mobile,var(--logo-w))] md:w-[var(--logo-w,var(--logo-w-mobile))]" : "h-9 w-auto md:h-11",
   )
   // The logo's alt text: the editor's logo_alt; empty when the brand name is
   // printed next to it (the image would only repeat it).
   const alt = identity.logoAlt || (brand ? "" : "Beranda")
+  const showName = (identity.showName ?? (!logo || !identity.logoAlt)) && !!brand
+  // A long site name wraps to at most two lines next to the logo; the menu has
+  // its own row on large screens, so the two never compete for width.
   const brandLink = (
-    <Link href={toRoute(identity.homeHref)} className="flex items-center gap-2 font-semibold" style={logoStyle}>
+    <Link href={toRoute(identity.homeHref)} className="flex min-w-0 items-center gap-3" style={logoStyle}>
       {logo && <img src={logo} alt={alt} className={cn(logoClass, identity.logoDark && "dark:hidden")} />}
       {identity.logoDark && <img src={identity.logoDark} alt={alt} className={cn(logoClass, "hidden dark:block")} />}
-      {(identity.showName ?? (!logo || !identity.logoAlt)) && brand}
-      {!logo && !brand && "Beranda"}
+      {showName && (
+        <span className="flex min-w-0 flex-col">
+          <span className="line-clamp-2 text-[0.95rem] leading-tight font-bold text-balance sm:text-lg">{brand}</span>
+          {identity.tagline && <span className="hidden truncate text-xs text-muted-foreground sm:block">{identity.tagline}</span>}
+        </span>
+      )}
+      {!logo && !brand && <span className="font-semibold">Beranda</span>}
     </Link>
   )
   const memberLink = showAuth && (
@@ -146,52 +125,7 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
       {signedIn ? <NavLink href="/dashboard">Dasbor</NavLink> : <NavLink href="/login">Masuk</NavLink>}
     </Button>
   )
-  const desktopNav = menu.length > 0 && (
-    <NavigationMenu viewport={false} className="hidden md:flex">
-      <NavigationMenuList>
-        {menu.map((m, i) => (
-          <NavigationMenuItem key={i}>
-            {m.children.length > 0 ? (
-              <>
-                <NavigationMenuTrigger className="bg-transparent">{m.label}</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="flex w-56 flex-col gap-1 p-1">
-                    {m.href && (
-                      <li><NavigationMenuLink asChild><Link href={toRoute(m.href)}>{m.label}</Link></NavigationMenuLink></li>
-                    )}
-                    {m.children.map((c, j) => (
-                      <li key={j}>
-                        <NavigationMenuLink asChild>
-                          <a href={c.href} {...(c.newTab ? { target: "_blank", rel: "noreferrer" } : {})}>{c.label}{c.newTab && <NewTabHint />}</a>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </>
-            ) : m.href ? (
-              <NavigationMenuLink asChild className="px-3 py-2 text-sm font-medium">
-                {m.href.startsWith("/") && !m.newTab ? (
-                  <NavLink href={m.href} className="flex-row gap-2">
-                    <CmsIcon name={m.icon} />
-                    {m.label}
-                  </NavLink>
-                ) : (
-                  <a href={m.href} {...(m.newTab ? { target: "_blank", rel: "noreferrer" } : {})} className="flex-row items-center gap-2">
-                    <CmsIcon name={m.icon} />
-                    {m.label}
-                    {m.newTab && <NewTabHint />}
-                  </a>
-                )}
-              </NavigationMenuLink>
-            ) : (
-              <span className="px-3 py-2 text-sm font-medium">{m.label}</span>
-            )}
-          </NavigationMenuItem>
-        ))}
-      </NavigationMenuList>
-    </NavigationMenu>
-  )
+  const desktopNav = menu.length > 0 && <MegaMenu items={menu} centered={centered} />
 
   return (
     <header
@@ -206,19 +140,20 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
       )}
     >
       <AnnouncementBar value={header.announcement} dismissedKey={dismissedKey} />
+      {/* Row 1: brand and tools. The menu gets its own row on large screens,
+          so a long name and logo never compete with it for width. */}
       <div
         style={paddingStyle(header)}
         className={cn(
           "site-container mx-auto flex max-w-5xl gap-4 px-4 py-3",
-          "min-h-[var(--header-h-mobile,3.5rem)] md:min-h-[var(--header-h,4rem)]",
+          "min-h-[var(--header-h-mobile,3.5rem)] md:min-h-[var(--header-h,4.5rem)]",
           centered ? "flex-col items-center md:py-4" : "items-center justify-between",
         )}
       >
         {brandLink}
-        <nav aria-label={labels.primaryNav} className={cn("flex items-center gap-1", centered && "w-full justify-center")}>
-          {desktopNav}
+        <div className={cn("flex shrink-0 items-center gap-1", centered && "w-full justify-center")}>
+          {header.show_search === true && <HeaderSearch search={search} className="hidden lg:flex" />}
           <div className="hidden md:block"><Action value={header.action} look={look} /></div>
-          {header.show_search === true && <HeaderSearch search={search} className="hidden md:flex" />}
           {Object.keys(languages).length > 0 && <LanguageSwitcher data={languages} look={look} id="lang" query={{}} />}
           {memberLink}
           {showTheme && <ThemeToggle initial={mode} label={labels.themeSwitcher} />}
@@ -240,8 +175,92 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
               }
             />
           )}
-        </nav>
+        </div>
       </div>
+      {desktopNav && (
+        <nav aria-label={labels.primaryNav} className="hidden border-t lg:block">
+          <div className="site-container relative mx-auto max-w-5xl px-4">{desktopNav}</div>
+        </nav>
+      )}
     </header>
+  )
+}
+
+const triggerClass = "h-11 rounded-none border-b-2 border-transparent bg-transparent px-3 hover:bg-transparent hover:text-primary focus:bg-transparent data-[state=open]:border-primary data-[state=open]:bg-transparent data-[state=open]:text-primary data-[state=open]:hover:bg-transparent"
+
+function MenuAnchor({ href, newTab, className, children }: { href: string; newTab: boolean; className?: string; children: React.ReactNode }) {
+  return (
+    <NavigationMenuLink asChild className={className}>
+      {href.startsWith("/") && !newTab ? (
+        <Link href={toRoute(href)}>{children}</Link>
+      ) : (
+        <a href={href} {...(newTab ? { target: "_blank", rel: "noreferrer" } : {})}>{children}{newTab && <NewTabHint />}</a>
+      )}
+    </NavigationMenuLink>
+  )
+}
+
+/** Desktop mega menu: each level-1 item with children opens a full-width
+ * panel; level-2 links are column headings and level-3 links sit under them. */
+function MegaMenu({ items, centered }: { items: MenuLink[]; centered: boolean }) {
+  return (
+    <NavigationMenu viewport={false} className="static w-full max-w-none justify-start [&>div]:w-full">
+      <NavigationMenuList className={cn("gap-0", centered ? "justify-center" : "justify-start")}>
+        {items.map((m, i) => (
+          <NavigationMenuItem key={i} className="static">
+            {m.children.length > 0 ? (
+              <>
+                <NavigationMenuTrigger className={triggerClass}>{m.label}</NavigationMenuTrigger>
+                <NavigationMenuContent className="md:right-0 md:left-0 md:mt-0! md:rounded-t-none! md:border-t-0! md:p-0 md:shadow-lg">
+                  <div className="grid gap-6 p-6 md:grid-cols-[13rem_1fr]">
+                    <div className="flex flex-col gap-2 border-r pr-6">
+                      <p className="text-lg font-semibold">{m.label}</p>
+                      {m.href && (
+                        <MenuAnchor href={m.href} newTab={m.newTab} className="flex-row items-center gap-1 p-0 font-medium text-primary hover:bg-transparent focus:bg-transparent">
+                          Lihat {m.label} <ArrowRight aria-hidden className="size-4" />
+                        </MenuAnchor>
+                      )}
+                    </div>
+                    <ul className={cn("grid gap-x-6 gap-y-4", m.children.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
+                      {m.children.map((c, j) => (
+                        <li key={j} className="flex min-w-0 flex-col gap-1">
+                          {c.href ? (
+                            <MenuAnchor href={c.href} newTab={c.newTab} className="font-semibold">{c.label}</MenuAnchor>
+                          ) : (
+                            <p className="p-2 text-sm font-semibold">{c.label}</p>
+                          )}
+                          {c.children.length > 0 && (
+                            <ul className="ml-2 flex flex-col border-l pl-2">
+                              {c.children.map((g, k) => (
+                                <li key={k}><MenuAnchor href={g.href} newTab={g.newTab} className="py-1 text-muted-foreground">{g.label}</MenuAnchor></li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </NavigationMenuContent>
+              </>
+            ) : m.href ? (
+              <NavigationMenuLink asChild className="h-11 flex-row items-center gap-2 rounded-none border-b-2 border-transparent px-3 font-medium hover:bg-transparent hover:text-primary">
+                {m.href.startsWith("/") && !m.newTab ? (
+                  <NavLink href={m.href} className="flex-row gap-2">
+                    <CmsIcon name={m.icon} />
+                    {m.label}
+                  </NavLink>
+                ) : (
+                  <a href={m.href} target={m.newTab ? "_blank" : undefined} rel={m.newTab ? "noreferrer" : undefined}>
+                    <CmsIcon name={m.icon} />
+                    {m.label}
+                    {m.newTab && <NewTabHint />}
+                  </a>
+                )}
+              </NavigationMenuLink>
+            ) : null}
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
   )
 }
