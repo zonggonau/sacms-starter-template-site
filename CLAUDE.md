@@ -10,8 +10,11 @@ The base is exactly four parts (decision memo: `docs/memos/sistem-dasar-sacms.md
 3. `homepage` renderer (`page-sections` + `seo-settings`).
 4. Member auth (register, login, logout) via SaCMS Members, landing on the `/dashboard` member panel.
 
-A content editor is **not** base (the old one was removed with the git history); `/dashboard` only reads. Tag cache and
-webhook revalidation exist only as an opt-in module (`SACMS_CACHE=1`, `lib/sacms/cache.ts`,
+A Single Type / page editor is **not** base (the old one was removed with the git history): site-settings,
+homepage and Components are edited only in CMS Studio. `/dashboard` reads every collection and gives
+managers (`canManage()`) create, edit and delete for collection entries only; other members only read.
+
+Tag cache and webhook revalidation exist only as an opt-in module (`SACMS_CACHE=1`, `lib/sacms/cache.ts`,
 `app/api/revalidate`); with it off, every read is `no-store`.
 
 ## Commands
