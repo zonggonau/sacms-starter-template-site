@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 import { requireMember } from "@/lib/auth/session"
 import { canManage } from "@/lib/auth/admin"
-import { collectionFields, findCollection, getEntry, type FieldDef } from "@/lib/sacms/collections"
+import { collectionFields, findCollection, getEntry, withChoices, type FieldDef } from "@/lib/sacms/collections"
 import { toRoute } from "@/lib/route"
 import { deleteEntry, updateEntry } from "@/app/(dashboard)/actions"
 import { formatDate, str } from "@/components/sacms/blocks/shared"
@@ -19,6 +19,8 @@ export const metadata: Metadata = { title: "Edit entri · Dasbor", robots: { ind
 /** Saved values as the strings the form inputs expect. */
 function formValue(field: FieldDef, value: unknown): string {
   if (value === null || value === undefined) return ""
+  // One id, a list of ids, or populated entries → comma-separated ids.
+  if (field.kind === "relation") return [value].flat().map((v) => (typeof v === "string" ? v : str((v as { id?: unknown } | null)?.id))).filter(Boolean).join(",")
   if (field.kind === "boolean") return value === true ? "true" : "false"
   if (field.kind === "datetime" && typeof value === "string") return value.slice(0, 16)
   if (field.kind === "date" && typeof value === "string") return value.slice(0, 10)
@@ -39,7 +41,9 @@ export default async function EditEntryPage({ params }: Props) {
   if (entry.status === "empty") notFound()
   if (fields.status === "error") return <ErrorState message={fields.message} />
 
-  const defs = fields.status === "ok" ? fields.data.fields : []
+  const filled = await withChoices(fields.status === "ok" ? fields.data.fields : [])
+  if (filled.status !== "ok") return <ErrorState message={filled.status === "error" ? filled.message : "Field tidak bisa dibaca."} />
+  const defs = filled.data
   const initial = Object.fromEntries(defs.map((f) => [f.name, formValue(f, entry.data[f.name])]))
   const title = entryTitle(entry.data)
   const updated = formatDate(entry.data.updatedAt, { time: true })

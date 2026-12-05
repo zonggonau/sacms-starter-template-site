@@ -49,6 +49,13 @@ function readFields(fields: FieldDef[], formData: FormData) {
     const raw = formData.get(f.name)
     const text = typeof raw === "string" ? raw.trim() : ""
     values[f.name] = typeof raw === "string" ? raw : ""
+    if (f.kind === "relation") {
+      const ids = formData.getAll(f.name).filter((v): v is string => typeof v === "string" && ID.test(v))
+      values[f.name] = ids.join(",")
+      if (f.required && !ids.length) fieldErrors[f.name] = `${f.label} wajib diisi.`
+      data[f.name] = ids
+      continue
+    }
     if (f.kind === "boolean") {
       data[f.name] = raw === "on" || raw === "true"
       continue

@@ -4,6 +4,7 @@ import { connection } from "next/server"
 import { SaCMSError } from "@sacms/sdk"
 import { getSacms } from "@/lib/sacms/client"
 import { toErrorMessage } from "@/lib/sacms/content"
+import { entryTitle } from "@/components/dashboard/entry-title"
 
 // Every Content Type (collection) in the workspace, found at runtime from the
 // workspace's OpenAPI spec (GET /api/public/<tenant>/openapi.json): each
@@ -31,7 +32,7 @@ export interface CollectionInfo {
   draft: number
 }
 
-export type FieldKind = "text" | "textarea" | "integer" | "number" | "boolean" | "select" | "date" | "datetime"
+export type FieldKind = "text" | "textarea" | "integer" | "number" | "boolean" | "select" | "date" | "datetime" | "relation"
 
 export interface FieldDef {
   name: string
@@ -39,6 +40,9 @@ export interface FieldDef {
   kind: FieldKind
   required: boolean
   options?: string[]
+  /** Relation fields: the collection the entries are picked from. */
+  target?: string
+  choices?: { value: string; label: string }[]
 }
 
 /** Entry statuses a list can filter on. The API takes one status per request:
@@ -102,6 +106,36 @@ function fieldKind(name: string, p: SchemaProp): FieldKind | null {
   }
 }
 
+// openapi.json shows a relation only as an object, without its target, so the
+// target is the collection named like the field ("kategori" → "categori").
+const relationKey = (name: string) => name.toLowerCase().replace(/[_-]/g, "").replace(/k/g, "c").replace(/s$/, "")
+
+function relationTarget(spec: Spec, name: string, p: SchemaProp): string | undefined {
+  if (p.type !== "object" && p.type !== "array") return undefined
+  return Object.keys(spec.paths ?? {})
+    .flatMap((path) => PATH.exec(path)?.[1] ?? [])
+    .find((slug) => relationKey(slug) === relationKey(name))
+}
+
+/** Fills the choices of relation fields with the target's entries (first 100 per status). */
+export async function withChoices(fields: FieldDef[]): Promise<Read<FieldDef[]>> {
+  try {
+    const data = await Promise.all(
+      fields.map(async (f): Promise<FieldDef> => {
+        if (!f.target) return f
+        const pages = await Promise.all(STATUS_FILTERS.map((status) => findMany(f.target!, 1, 100, status)))
+        const choices = pages.flatMap((res) =>
+          ((res.data ?? []) as Data[]).map((entry) => ({ value: String(entry.id), label: entryTitle(entry) + (entry.status === "DRAFT" ? " (draf)" : "") })),
+        )
+        return { ...f, choices: choices.sort((a, b) => a.label.localeCompare(b.label, "id")) }
+      }),
+    )
+    return { status: "ok", data }
+  } catch (err) {
+    return { status: "error", message: toErrorMessage(err) }
+  }
+}
+
 /** The writable fields of a collection, in schema order, plus every field the input schema lists. */
 export async function collectionFields(slug: string): Promise<Read<{ fields: FieldDef[]; inputFields: string[] }>> {
   const spec = await getSpec()
@@ -113,10 +147,11 @@ export async function collectionFields(slug: string): Promise<Read<{ fields: Fie
   const inputFields = Object.keys(schema.properties).filter((n) => FIELD.test(n))
   const fields = inputFields.flatMap((name): FieldDef[] => {
     const prop = schema.properties![name]!
-    const kind = fieldKind(name, prop)
+    const target = relationTarget(spec.data, name, prop)
+    const kind = target ? "relation" : fieldKind(name, prop)
     if (!kind) return []
     const label = prop.description && prop.description !== name ? prop.description : name.replace(/[_-]+/g, " ")
-    return [{ name, label: label[0]!.toUpperCase() + label.slice(1), kind, required: required.has(name), ...(kind === "select" ? { options: prop.enum as string[] } : {}) }]
+    return [{ name, label: label[0]!.toUpperCase() + label.slice(1), kind, required: required.has(name), ...(kind === "select" ? { options: prop.enum as string[] } : {}), ...(target ? { target } : {}) }]
   })
   return { status: "ok", data: { fields, inputFields } }
 }
