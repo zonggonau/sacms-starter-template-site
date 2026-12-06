@@ -105,16 +105,17 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
   // printed next to it (the image would only repeat it).
   const alt = identity.logoAlt || (brand ? "" : "Beranda")
   const showName = (identity.showName ?? (!logo || !identity.logoAlt)) && !!brand
-  // A long site name wraps to at most two lines next to the logo; the menu has
-  // its own row on large screens, so the two never compete for width.
+  // A long site name wraps to at most two lines next to the logo.
   const brandLink = (
     <Link href={toRoute(identity.homeHref)} className="flex min-w-0 items-center gap-3" style={logoStyle}>
       {logo && <img src={logo} alt={alt} className={cn(logoClass, identity.logoDark && "dark:hidden")} />}
       {identity.logoDark && <img src={identity.logoDark} alt={alt} className={cn(logoClass, "hidden dark:block")} />}
       {showName && (
         <span className="flex min-w-0 flex-col">
-          <span className="line-clamp-2 text-[0.95rem] leading-tight font-bold text-balance sm:text-lg">{brand}</span>
-          {identity.tagline && <span className="hidden truncate text-xs text-muted-foreground sm:block">{identity.tagline}</span>}
+          <span className="line-clamp-2 font-display text-[0.95rem] leading-tight font-extrabold tracking-tight text-balance sm:text-lg">{brand}</span>
+          {/* Agency template: the tagline only shows in the centered layout; the
+              classic header is one clean row. */}
+          {centered && identity.tagline && <span className="hidden truncate text-xs text-muted-foreground sm:block">{identity.tagline}</span>}
         </span>
       )}
       {!logo && !brand && <span className="font-semibold">Beranda</span>}
@@ -140,17 +141,21 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
       )}
     >
       <AnnouncementBar value={header.announcement} dismissedKey={dismissedKey} />
-      {/* Row 1: brand and tools. The menu gets its own row on large screens,
-          so a long name and logo never compete with it for width. */}
+      {/* Agency template: one row (brand, menu, tools) on large screens for
+          the classic layout; the centered layout keeps the menu on its own
+          row. The row is the mega menu's positioning box. */}
       <div
         style={paddingStyle(header)}
         className={cn(
-          "site-container mx-auto flex max-w-5xl gap-4 px-4 py-3",
+          "site-container relative mx-auto flex max-w-5xl gap-4 px-4 py-3",
           "min-h-[var(--header-h-mobile,3.5rem)] md:min-h-[var(--header-h,4.5rem)]",
           centered ? "flex-col items-center md:py-4" : "items-center justify-between",
         )}
       >
         {brandLink}
+        {!centered && desktopNav && (
+          <nav aria-label={labels.primaryNav} className="hidden min-w-0 flex-1 justify-center lg:flex"><MegaMenu items={menu} centered /></nav>
+        )}
         <div className={cn("flex shrink-0 items-center gap-1", centered && "w-full justify-center")}>
           {header.show_search === true && <HeaderSearch search={search} className="hidden lg:flex" />}
           <div className="hidden md:block"><Action value={header.action} look={look} /></div>
@@ -177,7 +182,7 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
           )}
         </div>
       </div>
-      {desktopNav && (
+      {centered && desktopNav && (
         <nav aria-label={labels.primaryNav} className="hidden border-t lg:block">
           <div className="site-container relative mx-auto max-w-5xl px-4">{desktopNav}</div>
         </nav>
@@ -186,7 +191,7 @@ export function SiteHeader({ header, identity, search = {}, languages = {}, show
   )
 }
 
-const triggerClass = "h-11 rounded-none border-b-2 border-transparent bg-transparent px-3 hover:bg-transparent hover:text-primary focus:bg-transparent data-[state=open]:border-primary data-[state=open]:bg-transparent data-[state=open]:text-primary data-[state=open]:hover:bg-transparent"
+const triggerClass = "h-9 rounded-full bg-transparent px-3.5 hover:bg-accent hover:text-accent-foreground focus:bg-accent data-[state=open]:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:hover:bg-accent"
 
 function MenuAnchor({ href, newTab, className, children }: { href: string; newTab: boolean; className?: string; children: React.ReactNode }) {
   return (
@@ -211,7 +216,7 @@ function MegaMenu({ items, centered }: { items: MenuLink[]; centered: boolean })
             {m.children.length > 0 ? (
               <>
                 <NavigationMenuTrigger className={triggerClass}>{m.label}</NavigationMenuTrigger>
-                <NavigationMenuContent className="md:right-0 md:left-0 md:mt-0! md:rounded-t-none! md:border-t-0! md:p-0 md:shadow-lg">
+                <NavigationMenuContent className="md:right-0 md:left-0 md:mt-1! md:rounded-2xl! md:p-0 md:shadow-xl">
                   <div className="grid gap-6 p-6 md:grid-cols-[13rem_1fr]">
                     <div className="flex flex-col gap-2 border-r pr-6">
                       <p className="text-lg font-semibold">{m.label}</p>
@@ -243,7 +248,7 @@ function MegaMenu({ items, centered }: { items: MenuLink[]; centered: boolean })
                 </NavigationMenuContent>
               </>
             ) : m.href ? (
-              <NavigationMenuLink asChild className="h-11 flex-row items-center gap-2 rounded-none border-b-2 border-transparent px-3 font-medium hover:bg-transparent hover:text-primary">
+              <NavigationMenuLink asChild className="h-9 flex-row items-center gap-2 rounded-full px-3.5 font-medium hover:bg-accent hover:text-accent-foreground">
                 {m.href.startsWith("/") && !m.newTab ? (
                   <NavLink href={m.href} className="flex-row gap-2">
                     <CmsIcon name={m.icon} />

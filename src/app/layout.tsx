@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, Syne } from "next/font/google"
+import { Inter, Plus_Jakarta_Sans } from "next/font/google"
 import { cookies } from "next/headers"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { RichText } from "@/components/sacms/rich-text"
@@ -16,7 +16,7 @@ import { plainText } from "@/lib/sanitize"
 // next/font downloads the font at build time and serves it from this site:
 // no request to Google from the visitor's browser, and no layout shift.
 const fontBody = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" })
-const fontHeading = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap", variable: "--font-heading" })
+const fontHeading = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap", variable: "--font-heading" })
 
 // The global layout, shared by every route: <html>, theme CSS, fonts,
 // structured data, skip link and cookie notice. Header and footer live in

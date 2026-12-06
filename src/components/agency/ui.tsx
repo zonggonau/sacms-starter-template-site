@@ -32,14 +32,21 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(data) }} />
 }
 
-/** Title block of a list page. */
+/** Title block of a list page: a soft grid panel with the eyebrow pill. */
 export function PageHeader({ eyebrow, title, description, children }: { eyebrow?: string; title: string; description?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <header className="flex max-w-3xl flex-col gap-3">
-      {eyebrow && <p className="text-sm font-semibold uppercase tracking-wider text-primary">{eyebrow}</p>}
-      <h1 className="text-3xl font-bold tracking-tight text-balance md:text-4xl">{title}</h1>
-      {description && <p className="text-pretty text-lg text-muted-foreground">{description}</p>}
-      {children}
+    <header className="relative isolate overflow-hidden rounded-3xl border bg-gradient-to-b from-accent/70 to-background px-6 py-10 md:px-10 md:py-14">
+      <div className="agency-grid-bg absolute inset-0 -z-10" aria-hidden />
+      <div className="flex max-w-3xl flex-col gap-4">
+        {eyebrow && (
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-background/70 px-3 py-1 text-xs font-semibold tracking-wide text-primary">
+            <span className="size-1.5 rounded-full bg-primary" aria-hidden />{eyebrow}
+          </p>
+        )}
+        <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance md:text-5xl">{title}</h1>
+        {description && <p className="text-pretty text-lg text-muted-foreground">{description}</p>}
+        {children}
+      </div>
     </header>
   )
 }

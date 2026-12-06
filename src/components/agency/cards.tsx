@@ -21,7 +21,7 @@ type Data = Record<string, unknown>
 type H = "h2" | "h3"
 
 const stretched = "after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-const focusRing = "relative transition-shadow has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring hover:shadow-md motion-reduce:transition-none"
+const focusRing = "relative transition-[box-shadow,transform,border-color] duration-300 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 
 export function summaryOf(e: Data, ...fields: string[]): string {
   for (const f of fields) {
@@ -38,7 +38,7 @@ function CardLink({ href, children }: { href: string | null; children: React.Rea
 
 // ----------------------------------------------------------------- services
 
-export function ServiceCard({ service, headingLevel = "h3", index }: { service: Data; headingLevel?: H; index?: number }) {
+export function ServiceCard({ service, headingLevel = "h3" }: { service: Data; headingLevel?: H; index?: number }) {
   const href = entryHref(AGENCY_TYPES.services, service)
   const price = rupiah(service.price_from)
   const T = headingLevel
@@ -46,10 +46,10 @@ export function ServiceCard({ service, headingLevel = "h3", index }: { service: 
     <Card className={cn("group h-full gap-4", focusRing)}>
       <CardHeader className="gap-3">
         <div className="flex items-center justify-between gap-3">
-          <span className="flex size-11 items-center justify-center rounded-md bg-primary/10 text-primary [&_svg]:size-5">
+          <span className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[var(--brand-2)] text-primary-foreground shadow-lg shadow-primary/25 [&_svg]:size-5">
             <CmsIcon name={service.icon} />
           </span>
-          {typeof index === "number" && <span className="font-display text-sm tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>}
+          <ArrowUpRight className="size-5 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
         </div>
         <CardTitle className="font-display text-xl leading-snug"><T><CardLink href={href}>{str(service.title)}</CardLink></T></CardTitle>
         {summaryOf(service, "summary") && <CardDescription className="text-base">{summaryOf(service, "summary")}</CardDescription>}
@@ -73,8 +73,8 @@ export function ProjectCard({ project, headingLevel = "h3", large = false }: { p
   const location = labelOf(LOCATION, project.location)
   const T = headingLevel
   return (
-    <article className={cn("group flex flex-col gap-4 rounded-lg", focusRing, "hover:shadow-none")}>
-      <div className="overflow-hidden rounded-lg bg-muted">
+    <article className={cn("group flex flex-col gap-4 rounded-2xl", focusRing, "hover:translate-y-0 hover:shadow-none")}>
+      <div className="overflow-hidden rounded-2xl border bg-muted transition-shadow group-hover:shadow-xl group-hover:shadow-primary/10">
         {cover ? (
           <MediaImage url={cover} alt="" className={cn("rounded-none transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none", large ? "aspect-[16/10]" : "aspect-[4/3]")} />
         ) : <div className={large ? "aspect-[16/10]" : "aspect-[4/3]"} />}

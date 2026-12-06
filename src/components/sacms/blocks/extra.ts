@@ -34,6 +34,9 @@ export const EXTRA_BLOCKS: Record<string, (props: BlockProps) => React.ReactNode
   "form-section": F.FormSection,
   "newsletter-section": F.NewsletterSection,
   "search-box": D.SearchBox,
-  // Agency template: overrides the starter hero (BASE_BLOCKS) with components/agency/blocks.tsx.
+  // Agency template: overrides these starter blocks (BASE_BLOCKS) with
+  // components/agency/blocks.tsx.
   "hero-section": A.HeroSection,
+  "stats-section": A.StatsSection,
+  "cta-banner": A.CtaBanner,
 }

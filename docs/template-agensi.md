@@ -24,8 +24,9 @@ diterbitkan**. Formulir memakai honeypot, jeda minimum 3 detik dan batas 5 kirim
 
 Blok `directory-section` dan `article-grid` dengan `feed.mode = "collection"` dan
 `collection_slug` salah satu dari `layanan`, `portofolio`, `tim`, `wawasan`, `lowongan`
-memakai kartu agensi. Slug lain jatuh ke renderer starter. `hero-section` mendukung
-varian `background` dengan lapisan gelap agar teks terbaca.
+memakai kartu agensi. Slug lain jatuh ke renderer starter. `hero-section` tampil di panel
+gelap dengan foto dibingkai seperti jendela aplikasi (varian `text` atau tanpa foto: teks di
+tengah). Bagian judul setelah koma atau tanda pisah pertama diberi warna gradien.
 
 ## Env
 
@@ -35,5 +36,8 @@ varian `background` dengan lapisan gelap agar teks terbaca.
 
 ## Tema
 
-Palet "Cenderawasih": oranye hangat di atas pasir (terang), biru malam (gelap). Font Inter
-(isi) dan Syne (judul) lewat `next/font`; site-settings → `theme` tetap bisa menimpa.
+Tampilan "startup": indigo elektrik dengan sian sebagai warna kedua (`--brand-2`), tinta gelap
+untuk mode malam. Font Inter (isi) dan Plus Jakarta Sans (judul) lewat `next/font`;
+site-settings → `theme` tetap bisa menimpa. Hero dan blok ajakan (cta-banner) memakai panel
+gelap `.agency-panel` (gradien + grid) yang tetap gelap di kedua mode; statistik tampil dengan
+angka bergradien. Header satu baris: logo, menu, lalu tombol aksi.

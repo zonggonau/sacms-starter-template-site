@@ -152,8 +152,9 @@ export function SectionHeading({ value, as = "h2", className }: { value: unknown
   const H = as
   return (
     <div className={cn("cms-block flex max-w-3xl flex-col gap-3", className)}>
-      {str(h.eyebrow) && <p className="text-xs font-semibold uppercase tracking-wider text-primary">{str(h.eyebrow)}</p>}
-      {str(h.heading) && <H className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{str(h.heading)}</H>}
+      {/* Agency template: the eyebrow is a pill, the heading a bold display line. */}
+      {str(h.eyebrow) && <p className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold tracking-wide text-primary"><span className="size-1.5 rounded-full bg-primary" aria-hidden />{str(h.eyebrow)}</p>}
+      {str(h.heading) && <H className="font-display text-3xl font-bold tracking-tight text-balance md:text-4xl">{str(h.heading)}</H>}
       {hasText(h.description) && <p className="text-pretty text-muted-foreground md:text-lg"><CmsText value={h.description} /></p>}
     </div>
   )
