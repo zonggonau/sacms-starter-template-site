@@ -4,6 +4,7 @@ import * as D from "./detail"
 import * as F from "./forms"
 import * as L from "./collections"
 import * as O from "./organization"
+import * as A from "@/components/agency/blocks"
 
 // Additional renderers in the default page-sections registry.
 
@@ -25,12 +26,14 @@ export const EXTRA_BLOCKS: Record<string, (props: BlockProps) => React.ReactNode
   "reviews-section": O.ReviewsSection,
   "map-section": O.MapSection,
   "events-section": L.EventsSection,
-  "article-grid": L.ArticleGrid,
+  "article-grid": A.ArticleGrid,
   "product-grid": L.ProductGrid,
-  "directory-section": L.DirectorySection,
+  "directory-section": A.DirectorySection,
   "document-library": L.DocumentLibrary,
   "cafe-menu-section": L.CafeMenuSection,
   "form-section": F.FormSection,
   "newsletter-section": F.NewsletterSection,
   "search-box": D.SearchBox,
+  // Agency template: overrides the starter hero (BASE_BLOCKS) with components/agency/blocks.tsx.
+  "hero-section": A.HeroSection,
 }

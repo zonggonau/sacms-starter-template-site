@@ -57,7 +57,7 @@ async function pageMetadata(slug: string): Promise<Metadata> {
   const seo = obj(p.seo)
   const meta = obj(seo.metadata)
   const title = str(meta.meta_title) || str(p.title)
-  const description = plainText(meta.meta_description) || plainText(obj(obj(pageSections(p)).intro).description) || plainText(p.summary) || undefined
+  const description = plainText(meta.meta_description) || plainText(obj(obj(pageSections(p)).intro).description) || plainText(p.summary) || plainText(p.content).slice(0, 200) || undefined
   const image = mediaUrl(meta.og_image) ?? siteSeo(await readSiteSettings()).image
   return {
     ...(title ? { title } : {}),

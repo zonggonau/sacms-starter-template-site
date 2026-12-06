@@ -15,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const p of await pagePaths()) {
     out.push({ url: `${base}${p.path}`, ...(p.updatedAt ? { lastModified: p.updatedAt } : {}), priority: 0.7 })
   }
+  // Agency template: pages with fixed routes outside the detail types.
+  for (const path of ["/tim", "/mulai-proyek"]) out.push({ url: `${base}${path}`, changeFrequency: "weekly", priority: 0.8 })
   const types = modules().detailTypes
   const entries = await Promise.all(types.map((t) => entryPaths(t)))
   types.forEach((type, i) => {

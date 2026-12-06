@@ -33,12 +33,18 @@ function pathEnv(name: string): string | null {
  * - SACMS_DETAIL_TYPES: comma-separated Content Types that get public pages at
  *   /<type> (list) and /<type>/<slug> (detail), e.g. "articles,produk".
  */
+/** Agency template defaults: the agency Content Types have their own routes
+ * (/layanan, /portofolio, /wawasan, /lowongan), so sitemap.xml and /cari
+ * include them without any env. SACMS_DETAIL_TYPES still overrides. */
+const AGENCY_DETAIL_TYPES = ["layanan", "portofolio", "wawasan", "lowongan"]
+
 export function modules() {
+  const fromEnv = (process.env.SACMS_DETAIL_TYPES ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter((t) => SLUG.test(t))
   return {
-    detailTypes: (process.env.SACMS_DETAIL_TYPES ?? "")
-      .split(",")
-      .map((t) => t.trim())
-      .filter((t) => SLUG.test(t)),
+    detailTypes: fromEnv.length > 0 ? fromEnv : AGENCY_DETAIL_TYPES,
     postsType: slugEnv("SACMS_POSTS_TYPE"),
     postsPath: pathEnv("SACMS_POSTS_PATH"),
     newsletterType: slugEnv("SACMS_NEWSLETTER_TYPE"),

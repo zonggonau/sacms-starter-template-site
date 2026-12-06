@@ -122,8 +122,10 @@ export function themeCss(settings: Data): ThemeOutput {
 
   const body = fontName(t.font_family)
   const heading = fontName(t.heading_font_family)
-  for (const f of [body, heading]) if (f && f !== "Inter" && !fonts.includes(f)) fonts.push(f)
-  const stack = (f: string) => (f === "Inter" ? "var(--font-inter)" : `"${f}"`) + ",ui-sans-serif,system-ui,sans-serif"
+  // Inter and Syne are already self-hosted by next/font in app/layout.tsx.
+  const LOCAL: Record<string, string> = { Inter: "var(--font-body)", Syne: "var(--font-heading)" }
+  for (const f of [body, heading]) if (f && !LOCAL[f] && !fonts.includes(f)) fonts.push(f)
+  const stack = (f: string) => (LOCAL[f] ?? `"${f}"`) + ",ui-sans-serif,system-ui,sans-serif"
   if (body) rule("html body", [`font-family:${stack(body)}`])
   if (heading) rule(HEADINGS, [`font-family:${stack(heading)}`])
 

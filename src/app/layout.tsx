@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
+import { Inter, Syne } from "next/font/google"
 import { cookies } from "next/headers"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { RichText } from "@/components/sacms/rich-text"
@@ -15,7 +15,8 @@ import { plainText } from "@/lib/sanitize"
 
 // next/font downloads the font at build time and serves it from this site:
 // no request to Google from the visitor's browser, and no layout shift.
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" })
+const fontBody = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" })
+const fontHeading = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap", variable: "--font-heading" })
 
 // The global layout, shared by every route: <html>, theme CSS, fonts,
 // structured data, skip link and cookie notice. Header and footer live in
@@ -113,7 +114,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const currentConsent = consent === "accepted" || consent === "rejected" ? consent : undefined
 
   return (
-    <html lang={siteLocale(settings)} className={inter.variable} data-theme={mode === "system" ? undefined : mode}>
+    <html lang={siteLocale(settings)} className={`${fontBody.variable} ${fontHeading.variable}`} data-theme={mode === "system" ? undefined : mode}>
       <head>
         {/* Brand colors from site-settings. Raw HTML because <style> content must not be
             entity-escaped (the selectors contain quotes). Safe: lib/theme.ts only lets
